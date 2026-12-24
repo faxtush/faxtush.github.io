@@ -1,5 +1,5 @@
 /* Offline: Die Seite kommt aus dem Netz, wenn es schnell geht, sonst aus dem Speicher */
-const V='project-you-1841138a46',D=['./','icon-180.png','icon-192.png','icon-512.png'];
+const V='project-you-8f1647ecea',D=['./','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(D.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
