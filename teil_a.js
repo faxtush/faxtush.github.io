@@ -38,15 +38,15 @@ const tx=s=>esc(s).replace(/(\d) (Min|Std|g|l|ml)\b/g,'$1&nbsp;$2');
 const nm=x=>esc((x.emo?x.emo+' ':'')+x.text),cutE=t=>{const m=t.match(EM);return m&&t.length>m[0].length?{emo:m[1],text:t.slice(m[0].length)}:{emo:null,text:t}};
 
 const S={items:new Map,days:new Map},raw={items:null,days:null},known=new Set,pend={},que={};
-let AO={},tab='heute',pid=null,dayAll=false,mt='tag',lt='geplant',oT=null,op=null,vd=null,wpd=(new Date().getDay()+6)%7,wk=0,mo=0,drafts={},col=null,fresh=false,ask=null,ed=null,et=null,prev=[],jt=null,busy=false,cur=today(),ready=false,wo=0,just={},vor={},ee=null,el='',ne={habit:null,goal:null},EP=null,lie=null,dk=null,dks={},inst='';
+let AO={},tab='heute',pid=null,dayAll=false,mt='tag',lt='geplant',oT=null,op=null,vd=null,wpd=(new Date().getDay()+6)%7,wk=0,mo=0,drafts={},col=null,fresh=false,ask=null,ed=null,et=null,prev=[],jt=null,busy=false,cur=today(),ready=false,wo=0,just={},vor={},ee=null,el='',ne={goal:null},EP=null,lie=null,dk=null,dks={},inst='';
 const un={},fa={},told=new Set;
 const deep=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])?deep(o[k]||{},b[k]):b[k];return o};
 const all=t=>[...S.items.values()].filter(x=>x.type===t).sort((a,b)=>(a.at||0)-(b.at||0)),day=(d=today())=>S.days.get(d)||{},V=()=>vd||today(),dOf=b=>{const c=b.closest('[data-tag]');return c?c.dataset.tag:today()};
 /* „Listen“ und „Leben“ zeigen dieselben Punkte. Schritte und Zeitplan stehen beim Bereich, ihre id ist der Weg dorthin, z. B. „ziel1|phases|0|steps|2“.
    gL: Liste, in die sie gehören. gLs: alle Listen eines Bereichs. kt: kurzer Name innerhalb der eigenen Liste */
 const gL=g=>g.sub||(g.lists||[])[0]||g.text,gLs=g=>[...new Set([gL(g),...(g.lists||[])])],kreisL=l=>all('goal').find(g=>g.compact&&gL(g)===l),
- /* Die eigene Liste eines Bereichs heißt auf seiner Seite „To-dos“ (oder wie in kt steht) und unter „Listen“ wie der Bereich. So darf jeder Bereich seine To-dos haben */
- TD=/^to[- ]?dos?$/i,eigT=g=>!!g.kt||gL(g)===g.text||TD.test(gL(g)),kT=g=>g.kt||(eigT(g)?'To-dos':gL(g)),lN=l=>{const g=TD.test(l||'')&&all('goal').find(g=>!g.parent&&gL(g)===l);return g?g.text:l},
+ /* Die erste Liste eines Bereichs heißt auf seiner Seite immer „To-dos“ (oder wie in kt steht), egal wie sie unter „Listen“ heißt. So sieht jeder Bereich gleich aus */
+ TD=/^to[- ]?do('?s)?([- ]?liste?)?$/i,kT=g=>g.kt||'To-dos',lN=l=>{const g=TD.test(l||'')&&all('goal').find(g=>!g.parent&&gL(g)===l);return g?g.text:l},
  pkt=(g,s,w,f)=>({id:g.id+'|'+w,type:'task',g:g.id,ph:f,text:g.compact?g.text+': '+s.t:s.t,kt:s.t,emo:s.emo||null,done:!!s.d,doneAt:typeof s.d==='string'?s.d:null,date:s.date||null,zeit:s.zeit||null,urgent:!!s.urgent,note:s.note||null,steps:s.steps||[],list:gL(g),at:g.at}),
  punkte=g=>[...(g.steps||[]).map((s,n)=>pkt(g,s,'steps|'+n)),...(g.phases||[]).flatMap((f,p)=>(f.steps||[]).map((s,n)=>pkt(g,s,`phases|${p}|steps|${n}`,p)))],
  aufg=()=>[...all('task'),...all('goal').flatMap(punkte)],
