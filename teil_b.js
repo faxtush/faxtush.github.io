@@ -46,6 +46,7 @@ async function letter(){if(busy||!ask)return;busy=true;$('lb').disabled=true;con
   busy=false;setDay(id,{text:r.text})}catch(e){busy=false;$('letter')._h=null;draw();toast(why(e))}finally{busy=false;$('lb').disabled=false}}
 
 /* Eingaben */
+let moo=[];
 const val=i=>$(i).value.trim(),clr=i=>{$(i).value='';delete drafts[i]},nt=(t,o)=>put({type:'task',...cutE(t),date:null,urgent:false,done:false,list:null,note:null,steps:[],...o});
 const F={today(){const t=val('in-today');if(t){nt(t,{date:V()});clr('in-today')}},
  plan(){const t=val('in-plan');if(!t)return;const d=$('in-date').value||today();nt(t,{date:d});clr('in-plan');toast('Eingeplant: '+nice(d))},
@@ -59,6 +60,7 @@ const F={today(){const t=val('in-today');if(t){nt(t,{date:V()});clr('in-today')}
  goal(){const t=val('in-gl');if(!t)return;const u=AR().map(g=>g.k),k=[1,2,3,4,5,6,7,8,9,10].find(k=>!u.includes(k))||u.length%10+1;const c=cutE(t);put({type:'goal',text:c.text,emo:c.emo||ne.goal,desc:null,steps:[],v:null,k});ne.goal=null;clr('in-gl')},
  zplus(f){const w=f.dataset.w,i='zp|'+w,t=val(i);if(!t)return;clr(i);zNeu=true;zAend(w+'|0',o=>{o.push({t,d:null})},[])},
  sort(){ask||EIGEN?sortDump():A.lines()},
+ stim(){const w=[...$('mo-l').children],p={e:moo.map((x,i)=>x===ME[i]?null:x),n:w.map((_,i)=>val('mo-'+i)||null)};S.items.has('stimmung')?upd('stimmung',p):put({type:'set',...p},'stimmung');$('d-mood').close()},
  fragen(){const a={};WD.forEach((_,i)=>{const z=$('fr-'+i).value.split(/\n+/).map(x=>x.trim()).filter(Boolean).slice(0,2);if(z.length)a[i]=z});S.items.has('fragen')?upd('fragen',{a}):put({type:'set',a},'fragen');$('d-fra').close();drawJ(true)},
  ort(){const t=val('o-ort').toLowerCase(),x=t&&(ORTE.find(x=>x[0].toLowerCase()===t)||ORTE.find(x=>x[0].toLowerCase().startsWith(t)));if(!x){$('omsg').textContent=t?'Die Stadt kenne ich nicht. Nimm bitte die nächste größere.':'Schreib noch deine Stadt dazu.';return}setOrt({ort:x[0],la:x[1],lo:x[2]});$('d-ort').close();toast('Gebetszeiten für '+x[0])},
  edit(){const o=ed?hole(ed):{type:et},t=val('e-text');if(!o||!t)return;const c=cutE(t),p={text:c.text,emo:c.emo||ee},L=val('e-st').split(/\n+/).map(x=>x.trim()).filter(Boolean);
@@ -115,6 +117,7 @@ const A={tab(b){if(b.dataset.t==='mehr'){mt='tag';wHeute()}go(b.dataset.t)},acc(
  when(b){const o=hole(b.dataset.id);if(!o)return;ed=o.id;$('wh').textContent=o.date?'Verschieben':'Wann?';$('wt').textContent=o.text;$('wq').innerHTML=quick('wset');$('w-date').value=o.date||'';$('w-zeit').value=o.zeit||'';$('w-weg').hidden=!o.date;$('d-when').showModal();$('wh').focus()},
  wset(b){const id=ed,o=hole(id),d=b.dataset.v,z=$('w-zeit').value||null;$('d-when').close();if(!o)return;upd(id,{date:d,zeit:z});toast('Eingeplant: '+nice(d)+(z?', '+z+' Uhr':''),()=>upd(id,{date:o.date||null,zeit:o.zeit||null}))},setd(){const d=$('w-date').value;if(d)A.wset({dataset:{v:d}});else toast('Wähl noch einen Tag.')},
  wweg(){const id=ed,o=hole(id);$('d-when').close();if(!o)return;upd(id,{date:null,zeit:null});toast('Nicht mehr eingeplant.',()=>upd(id,{date:o.date||null,zeit:o.zeit||null}))},
+ moo(){moo=mE();const n=mN();$('mo-l').innerHTML=ME.map((_,i)=>`<div class="en2"><button type="button" class="eb2" id="me-${i}" data-a="mem" data-n="${i}" aria-label="Emoji ${i+1} ändern">${esc(moo[i])}</button><input id="mo-${i}" value="${esc(n[i])}" maxlength="10" aria-label="Wort ${i+1}" autocomplete="off"></div>`).join('');$('d-mood').showModal();$('moh').focus()},mem(b){const i=+b.dataset.n;emoWahl(moo[i],v=>{moo[i]=v||ME[i];$('me-'+i).textContent=moo[i]},'')},mooweg(){moo=[...ME];ME.forEach((e,i)=>{$('me-'+i).textContent=e;$('mo-'+i).value=MN[i]})},
  fra(){$('fr-l').innerHTML=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'].map((w,i)=>`<label for="fr-${i}">${w}<textarea id="fr-${i}" rows="2">${esc(frT(i).join('\n'))}</textarea></label>`).join('');$('d-fra').showModal();$('fr-l').querySelectorAll('textarea').forEach(wachs);$('d-fra').scrollTop=0;$('frh').focus()},fraweg(){WD.forEach((_,i)=>{$('fr-'+i).value=FRA[i].join('\n');wachs($('fr-'+i))})},
  edit(b){const o=hole(b.dataset.id);if(o)openEd(o)},nblk(){openEd({type:'block',text:'',days:[wpd],start:'',end:''})},day7(b){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')},qd(b){$('e-date').value=b.dataset.v},del(){$('d-edit').close();del(ed)},close(b){b.closest('dialog').close()},
  popen(b){const k=dOf(b)+'|'+b.dataset.id;op=op===k?null:k;draw()},

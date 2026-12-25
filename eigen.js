@@ -52,9 +52,14 @@ setInterval(()=>{if(C&&!document.hidden)abgleich()},20000);
 document.addEventListener('visibilitychange',()=>{if(C){if(document.hidden){if(pt){clearTimeout(pt);abgleich(true)}}else abgleich()}});addEventListener('online',()=>abgleich(true));
 /* Verbinden: ein neuer Schlüssel von GitHub oder der Link von einem anderen Gerät */
 const link=()=>location.href.split('#')[0]+'#geraet='+url(btoa(JSON.stringify([C.t,C.g,C.k])));
+let neuAn=false;
 async function verbinde(s){s=s.trim();const m=/geraet=([\w-]+)/.exec(s);if(m){let a;try{a=JSON.parse(atob(unurl(m[1])))}catch{sag('x','Der Link ist nicht vollständig.')}C={t:a[0],g:a[1],k:a[2],e:''};merk();await abgleich();if(fehler){const f=fehler;C=null;LS.removeItem(KG);sag('x',f)}return}
  const t=(/(github_pat_\w+|gh[pousr]_\w+)/.exec(s)||[])[1];if(!t)sag('x','Das sieht nicht nach einem Schlüssel aus. Er beginnt mit github_pat_.');
- C={t,g:'',k:b64(crypto.getRandomValues(new Uint8Array(32))),e:''};try{const r=await gh('/gists',{method:'POST',body:JSON.stringify({description:'Project You, verschlüsselt',public:false,files:{[DATEI]:{content:await zu(D)}}})});
+ C={t,g:'',k:pk()||b64(crypto.getRandomValues(new Uint8Array(32))),e:''};try{
+  /* Läuft der Abgleich schon auf einem anderen Gerät? Dann dort mitmachen, statt einen zweiten anzufangen */
+  const li=await gh('/gists?per_page=100'),da=li.ok?(await li.json()).filter(x=>x.files&&x.files[DATEI]):[];
+  for(const x of da){try{const j=await(await gh('/gists/'+x.id)).json(),f=j.files[DATEI],B=await auf(f.truncated?await(await fetch(f.raw_url,{cache:'no-store'})).text():f.content);misch(B);C.g=x.id;C.z=Date.now();merk();raus();return}catch{}}
+  if(da.length&&!neuAn){neuAn=true;sag('x','Auf einem anderen Gerät läuft der Abgleich schon. Geh dort auf „Einstellungen“, „Daten und Geräte“, „Weiteres Gerät verbinden“ und öffne den Link hier. Nur wenn es das Gerät nicht mehr gibt: Tipp noch mal auf „Verbinden“.')}const r=await gh('/gists',{method:'POST',body:JSON.stringify({description:'Project You, verschlüsselt',public:false,files:{[DATEI]:{content:await zu(D)}}})});
   if(!r.ok)sag('x',r.status===401?'GitHub kennt diesen Schlüssel nicht.':r.status===403||r.status===404?'Dem Schlüssel fehlt das Recht „Gists: Read and write“.':'GitHub antwortet gerade nicht.');C.g=(await r.json()).id;C.z=Date.now();merk()}catch(e){C=null;if(e.code)throw e;sag('x','Keine Verbindung zu GitHub.')}}
 
 /* Sicherung und Umzug aus Claude */
