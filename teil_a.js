@@ -38,7 +38,7 @@ const tx=s=>esc(s).replace(/(\d) (Min|Std|g|l|ml)\b/g,'$1&nbsp;$2');
 const nm=x=>esc((x.emo?x.emo+' ':'')+x.text),cutE=t=>{const m=t.match(EM);return m&&t.length>m[0].length?{emo:m[1],text:t.slice(m[0].length)}:{emo:null,text:t}};
 
 const S={items:new Map,days:new Map},raw={items:null,days:null},known=new Set,pend={},que={};
-let AO={},tab='heute',pid=null,dayAll=false,mt='tag',lt='geplant',oT=null,op=null,vd=null,wpd=(new Date().getDay()+6)%7,wk=0,mo=0,drafts={},col=null,fresh=false,ask=null,ed=null,et=null,prev=[],jt=null,busy=false,cur=today(),ready=false,wo=0,just={},vor={},ee=null,el='',nl='',ne={habit:null,goal:null},EP=null,lie=null,dk=null,dks={},inst='';
+let AO={},tab='heute',pid=null,dayAll=false,mt='tag',lt='geplant',oT=null,op=null,vd=null,wpd=(new Date().getDay()+6)%7,wk=0,mo=0,drafts={},col=null,fresh=false,ask=null,ed=null,et=null,prev=[],jt=null,busy=false,cur=today(),ready=false,wo=0,just={},vor={},ee=null,el='',ne={habit:null,goal:null},EP=null,lie=null,dk=null,dks={},inst='';
 const un={},fa={},told=new Set;
 const deep=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])?deep(o[k]||{},b[k]):b[k];return o};
 const all=t=>[...S.items.values()].filter(x=>x.type===t).sort((a,b)=>(a.at||0)-(b.at||0)),day=(d=today())=>S.days.get(d)||{},V=()=>vd||today(),dOf=b=>{const c=b.closest('[data-tag]');return c?c.dataset.tag:today()};
