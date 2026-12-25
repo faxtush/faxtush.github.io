@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Project You</title>
 <meta name="description" content="Persönlicher Tagesplaner">
-<meta name="robots" content="noindex"><meta name="fassung" content="ab09bdd5c4">
+<meta name="robots" content="noindex"><meta name="fassung" content="322a9e0d8d">
 <meta name="theme-color" content="#e9eefc" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#05060f" media="(prefers-color-scheme:dark)">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Project You"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png">
@@ -310,6 +310,30 @@ html,body{overscroll-behavior-x:none}dialog{overscroll-behavior:contain}
 #glas{display:flex;align-items:center;gap:13px;margin-top:12px;background:var(--in);border-radius:22px;padding:11px 14px 11px 10px}#glas[hidden]{display:none}#glas svg{width:60px;flex:none}#glas p{line-height:1.35}#glas .row{margin-top:9px}#glas .go{min-height:40px;padding:6px 16px}#glas>div{min-width:0;flex:1}
 .kalt .go{margin:22px auto 18px}.kalt .txt{margin-top:18px}
 
+
+/* Fokus-Timer (Pomodoro): ruhig, Akzentfarbe nur für Ring und aktive Auswahl */
+#w-pom .pom{display:grid;grid-template-columns:104px minmax(0,1fr);gap:6px 16px;align-items:center;margin-top:6px}
+.pomr{position:relative;width:104px;height:104px}
+.pomr svg{width:104px;height:104px;transform:rotate(-90deg)}
+.pomr .trk{fill:none;stroke:var(--in);stroke-width:7}
+.pomr .prg{fill:none;stroke:var(--ac);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .3s linear}
+#w-pom.pause .prg{stroke:var(--rg)}
+.pomz{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.pomz b{font-family:var(--fh);font-size:calc(27px*var(--kk)*var(--z));line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.pomz small{color:var(--mut);font-size:calc(12px*var(--z));font-weight:600;margin-top:3px}
+.pomp{font-weight:650;font-size:calc(16px*var(--z))}
+.pomd{display:flex;gap:6px;margin:7px 0 12px}
+.pomd i{width:9px;height:9px;border-radius:50%;border:2px solid var(--rg);box-sizing:border-box}
+.pomd i.on{background:var(--ac);border-color:var(--ac)}
+.pomb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pomb .go{min-width:118px}
+.pomb .soft{padding:8px 14px}
+.pomf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.pomc{background:var(--in);border:1px solid transparent;border-radius:99px;min-height:38px;padding:6px 14px;font-weight:600;color:var(--mut)}
+.pomc[aria-pressed=true]{background:var(--k);border-color:var(--ac);color:var(--ink)}
+.pomf input{flex:1 1 140px;min-width:0;background:var(--in);border:1px solid transparent;border-radius:99px;min-height:38px;padding:6px 16px;font:inherit;color:var(--ink)}
+.pomf input::placeholder{color:var(--mut)}
+@media(max-width:380px){#w-pom .pom{grid-template-columns:92px minmax(0,1fr);gap:6px 12px}.pomr,.pomr svg{width:92px;height:92px}}
 </style>
 <script>{const e=document.documentElement.dataset;e.c='3';e.f='E';try{const l=JSON.parse(localStorage.getItem('project-you-look'));if(l){if(/^[1-9]$/.test(l.c)){e.c=l.c;if(/^[A-J]$/.test(l.f))e.f=l.f}if(/^(auto|hell|dunkel)$/.test(l.m))e.m=l.m;if(l.g>=80&&l.g<=150){e.g=l.g;if(l.g>=120)e.gr='1';const s=document.documentElement.style;s.setProperty('--z',l.g/100);s.setProperty('--zz',1+(l.g/100-1)*.45)}}}catch(x){}}</script>
 </head>
@@ -324,6 +348,11 @@ html,body{overscroll-behavior-x:none}dialog{overscroll-behavior:contain}
 <div class="col colA">
 <div class="w" id="w-mood"><div class="wh"></div><div class="mood" id="mood" role="group" aria-label="Stimmung"></div><div id="glas" hidden></div><div id="kfrag" hidden><span>Nur das Nötigste heute?</span><button class="go" data-a="klein">Kleiner Tag</button></div></div>
 <div id="w-now"><div id="wx" aria-hidden="true"></div><div id="wxi" aria-hidden="true"></div><div class="hr"><span id="hl"></span><span id="hb"></span></div><div id="orb" role="img" aria-label="Restzeit"><b><span id="ot"></span><small id="ol"></small></b></div><div class="hx" id="now"></div><div id="ba" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hs" id="hs"></div><div class="ha" id="nst"></div></div>
+<div class="w" id="w-pom"><div class="wh"></div><div class="pom">
+<div class="pomr" role="img" aria-label="Fokus-Timer"><svg viewBox="0 0 104 104" aria-hidden="true"><circle class="trk" cx="52" cy="52" r="46"/><circle class="prg" id="pom-ring" cx="52" cy="52" r="46"/></svg><div class="pomz"><b id="pom-zeit">25:00</b><small id="pom-ph">Fokus</small></div></div>
+<div><p class="pomp" id="pom-titel">Bereit für eine Fokus-Runde?</p><div class="pomd" id="pom-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="pomb"><button class="go" data-a="pomgo" id="pom-go">Starten</button><button class="soft" data-a="pomskip" aria-label="Phase überspringen">Weiter</button><button class="soft" data-a="pomreset" aria-label="Timer zurücksetzen">Zurücksetzen</button></div></div>
+</div><div class="pomf" role="group" aria-label="Fokus- und Pausenlänge"><button class="pomc" data-a="pompre" data-n="15/3" aria-pressed="false">15 / 3</button><button class="pomc" data-a="pompre" data-n="25/5" aria-pressed="true">25 / 5</button><button class="pomc" data-a="pompre" data-n="50/10" aria-pressed="false">50 / 10</button><input id="pom-label" maxlength="60" autocomplete="off" placeholder="Woran arbeitest du? (optional)" aria-label="Woran arbeitest du?"></div></div>
 <div class="w t half" id="w-was"><div class="fg" aria-hidden="true"><div id="wf"><svg viewBox="0 0 240 14" preserveAspectRatio="none"><path d="M0 8C20 0 40 0 60 7S100 15 120 8C140 0 160 0 180 7S220 15 240 8V14H0Z"/></svg></div></div><div class="wh"></div><div class="mini" id="k-was"></div><div class="voll" id="v-was"><div class="wg"><svg id="gl" viewBox="0 0 120 128" aria-hidden="true"><defs><clipPath id="gc"><path d="M21 6L31 111Q32 119 40 119H80Q88 119 89 111L99 6Z"/></clipPath></defs><g clip-path="url(#gc)"><rect class="po" x="56.500" y="-6" width="7" height="126" rx="3.500"/><g id="wv"><path class="wa1" d="M-120 4q15-7 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0V140H-120Z"/><path class="wa2" d="M-120 7q15 7 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0V140H-120Z"/></g></g><path class="ol" d="M18 5L28 112Q29 123 40 123H80Q91 123 92 112L102 5"/></svg><div><b class="v" id="wn" style="margin:0 0 12px"></b><div class="wbs" role="group" aria-label="Wasser dazu"><button data-a="wup" data-n="100" aria-label="100 Milliliter dazu">+100</button><button data-a="wup" data-n="250" aria-label="250 Milliliter dazu">+250</button><button data-a="wup" data-n="500" aria-label="500 Milliliter dazu">+500</button><button class="mi" data-a="wdn" aria-label="100 Milliliter abziehen">−100</button></div></div></div></div></div>
 <div class="w t vo" id="w-sch"><div class="wh"></div><div class="mini" id="k-sch"></div><div class="voll" id="v-sch"><div id="schl"></div></div></div>
 <div class="w t half" id="w-proj"><div class="wh"></div><div class="mini" id="k-proj"></div></div>
@@ -755,11 +784,11 @@ for(const q of[mq,hy,mb,m3])q.addEventListener('change',()=>{if(OM)A.ord();else 
 const isT=()=>tab==='ziel'&&pid&&S.items.get(pid),btn=(c,a,l,x='')=>`<button class="${c}" data-a="${a}"${x}>${l}</button>`,uhrz=()=>{const n=new Date();return p2(n.getHours())+':'+p2(n.getMinutes())};
 
 /* Reihenfolge der Kacheln auf „Heute“, je Gerätegröße eine eigene: „|“ trennt die Spalten, hinter „~“ stehen die ausgeblendeten */
-const KN={mood:'Stimmung',now:'Jetzt',was:'Wasser',sch:'Schlaf',proj:'Großes Projekt',tab:'Nicht vergessen',task:'Aufgaben',geb:'Gebete',rout:'Routinen',jrn:'Journal'},
- KE={mood:'🙂',now:'⏱️',was:'💧',sch:'😴',proj:'🎓',tab:'💊',task:'✅',geb:'🕌',rout:'🔁',jrn:'📓'},
+const KN={mood:'Stimmung',now:'Jetzt',pom:'Fokus',was:'Wasser',sch:'Schlaf',proj:'Großes Projekt',tab:'Nicht vergessen',task:'Aufgaben',geb:'Gebete',rout:'Routinen',jrn:'Journal'},
+ KE={mood:'🙂',now:'⏱️',pom:'🍅',was:'💧',sch:'😴',proj:'🎓',tab:'💊',task:'✅',geb:'🕌',rout:'🔁',jrn:'📓'},
  /* Eigene Überschriften und Emojis stehen im Eintrag „namen“ und gelten auf allen Geräten. „Routinen“ und „Journal“ heißen dann überall so, Gebete und das große Projekt behalten ihren einen Namen im Plan und in der Liste */
  NA=k=>(S.items.get('namen')||{})[k+'_n']||'',NE=k=>(S.items.get('namen')||{})[k+'_e']||'',nam=k=>NA(k)||KN[k],nemo=k=>NE(k)||KE[k],
- KV={h:'mood,now,was,sch,geb,tab,task,proj,rout,jrn',t:'mood,now,was,proj,tab,rout|task,geb,sch,jrn',m:'mood,now,was,proj|task,tab,jrn|geb,sch,rout'},
+ KV={h:'mood,now,pom,was,sch,geb,tab,task,proj,rout,jrn',t:'mood,now,pom,was,proj,tab,rout|task,geb,sch,jrn',m:'mood,now,pom,was,proj|task,tab,jrn|geb,sch,rout'},
  gk=()=>hy.matches?'h':mq.matches?'t':'m',/* Verschieben geht überall außer im Wochenplan. ORT: wo die Kacheln einer Seite liegen, BX: Rahmen, SP: Spalten, LA: Ausgeblendetes, kK: Name einer Kachel */
  aufH=()=>tab==='heute',ORT=()=>({ziel:'zp',listen:'l-kol'})[tab]||(mt==='rout'?'habs':'rec'),kannOM=()=>['heute','ziel','listen'].includes(tab)||tab==='mehr'&&(mt==='rout'||mt==='rueck'),BX=()=>aufH()?$('dash'):$(ORT()).querySelector('.zg'),
  SP=()=>aufH()?['A','B','C'].map(k=>document.querySelector('.col'+k)):[...BX().children],SZ=()=>aufH()?({h:1,t:2,m:3})[gk()]:SP().length,
@@ -787,7 +816,7 @@ function groesse(){const m=grM();for(const k in KN){const e=$('w-'+k),w=m.get(k)
 function place(due){if(OM)return;const o=ordnung(),c=o.c;if(due&&!o.e&&hy.matches){const a=c[0];a.splice(a.indexOf('tab'),1);a.splice(a.indexOf('now')+1,0,'tab')}
  const s=JSON.stringify([gk(),c,o.aus]);if(s===place.s)return;place.s=s;const sp=SP();c.forEach((a,i)=>a.forEach(x=>sp[i].append($('w-'+x))));o.aus.forEach(x=>$('lager').append($('w-'+x)))}
 /* Halbe Kacheln stehen zu zweit. Wer keinen Partner hat, wird breit. Leere Spalten fallen weg */
-const halb=e=>!aufH()?false:e.dataset.h?e.dataset.h==='1':hy.matches&&e.dataset.g?e.dataset.g==='k':hy.matches?!/^w-(mood|now|jrn)$/.test(e.id)&&!e.matches('#w-tab.due'):e.classList.contains('half');
+const halb=e=>!aufH()?false:e.dataset.h?e.dataset.h==='1':hy.matches&&e.dataset.g?e.dataset.g==='k':hy.matches?!/^w-(mood|now|pom|jrn)$/.test(e.id)&&!e.matches('#w-tab.due'):e.classList.contains('half');
 function paare(){if(!aufH())return;const sp=SP(),n=SZ(),L=hy.matches?[sp.flatMap(c=>[...c.children])]:sp.map(c=>[...c.children]),da=l=>l.filter(e=>!e.hidden&&!(Z&&e===Z.e));
  for(const l of L){let o=null;for(const e of da(l)){if(!halb(e)){if(o)o.classList.add('breit');o=null;e.classList.add('breit')}else if(o){o.classList.remove('breit');e.classList.remove('breit');o=null}else o=e}if(o)o.classList.add('breit')}
  let z=0;sp.forEach((c,i)=>{c.hidden=!hy.matches&&(i>=n||(!OM&&!da([...c.children]).length));if(!c.hidden)z++});$('dash').style.setProperty('--sp',hy.matches?2:Math.max(1,z))}
@@ -934,6 +963,8 @@ function dHeute(){
  const hv=gz&&hasG&&gb.length===1&&gB.steps.length===5&&new Set(gB.steps.map(gn)).size===5&&!gB.steps.some(t=>gn(t)===undefined)&&lk().g<125;
  paint($('k-geb'),himmelK(jz&&gz&&hasG?gz:null)+(ne?`<b class="v">${uhr(ng.t)}</b><p class="s">${eg?esc(gName(ng.i))+', ':''}${ng.mo?'morgen früh':dauer(ng.in)}</p>`:`<b class="v">${gd} von ${ga}</b><p class="s">${hasG&&!gz?'Stadt wählen für die Zeiten':jz?'heute':vg?'gebetet':'an diesem Tag'}</p>`)+(gb[0]&&gb[0].steps.length<6?`<div class="pt">${gb[0].steps.map((t,i)=>{const on=((D.s||{})[gb[0].id]||{})[i];return`<button data-a="pstep" data-id="${esc(gb[0].id)}" data-n="${i}" aria-pressed="${!!on}" aria-label="${esc(t)} abhaken"><i>${on?HK:esc(t[0])}</i></button>`}).join('')}</div>`:''));
  paint($('geb'),(hv?himmel(gz,gB,(D.s||{})[gB.id]||{},ng,jz?mins(hm):null):`<ul class="fl">${gb.map(b=>{const st=(D.s||{})[b.id]||{};return b.steps.map((t,i)=>{const k=gn(t);return fz(`<div class="fz">${ck('pstep',b.id,st[i],t,` data-n="${i}"`)}<span class="tx" style="min-height:0">${esc(t)}</span>${gz&&k!==undefined?`<b>${uhr(gz[k])}</b>`:''}</div>`,(st[i]?' done':'')+(ng&&!ng.mo&&k===ng.i?' nxt':''))}).join('')}).join('')}</ul>`)+(hasG?`${gz&&fastet(v)?`<p class="fas"><span aria-hidden="true">🌙</span> ${jz?mins(hm)<gz[0]?`Heute fastest du ab Fajr um ${uhr(gz[0])}.`:mins(hm)<gz[3]?`Du fastest bis Maghrib um ${uhr(gz[3])}, noch ${dauer(gz[3]-mins(hm)).slice(3)}.`:`Seit ${uhr(gz[3])} ist Fastenbrechen.`:`Fasten von ${uhr(gz[0])} bis ${uhr(gz[3])}`}</p>`:''}<button class="ort" data-a="ort"><span>${gz&&hijT(v)?`<b>${hijT(v)}</b>`:''}${gz?esc(go.ort)+', nach UOIF':'Gebetszeiten einschalten'}</span><u>${gz?'Stadt ändern':'Stadt wählen'}</u></button>`:''));
+ /* Fokus-Timer: nur heute, nicht in der Tagesvorschau */
+ $('w-pom').hidden=!jz;hd('w-pom','🍅','Fokus',pomStand());pomZeig();
  /* Wasser */
  const wh=all('habit').find(h=>h.auto==='water'),w=ml(D),N=wh?wh.ml||2000:2000,wq=Math.min(1,w/N);$('w-was').hidden=!wh||zk;hd('w-was','💧','Wasser');$('wf').style.height=(wq*100).toFixed(1)+'%';paint($('k-was'),`<b class="v">${li(w)} L</b><p class="s">${w>=N?'geschafft':'von '+li(N)+' L'}</p><div class="pl">${[100,250,500].map(k=>`<button data-a="wup" data-n="${k}" aria-label="${k} Milliliter dazu">+${k}</button>`).join('')}</div>`);$('wv').style.transform='translateY('+(118-94*wq).toFixed(1)+'px)';$('wn').textContent=`${li(w)} von ${li(N)} L`;
  schlafZ(v,D,jz,zk);
@@ -1214,7 +1245,56 @@ function wannH(e){const f=e&&e.closest('form');if(!f||!/^(today|plan|ltask|zplus
 const quick=(act)=>[['Heute',0],['Morgen',1],['Nächster Montag',((8-new Date().getDay())%7)||7]].map(([l,n])=>`<button type="button" class="soft" data-a="${act}" data-v="${ymd(add(new Date(),n))}">${l}</button>`).join('');
 const wHeute=()=>{wo=0;wpd=(new Date().getDay()+6)%7;op=null;dayAll=false},zeigTag=d=>{const x=pd(d);wo=Math.round((monday(x)-monday())/6048e5);wpd=(x.getDay()+6)%7;op=null;dayAll=false},eben=k=>{just[k]=Date.now();setTimeout(()=>{delete just[k];draw()},1300)};
 const full=()=>{const[x,y]=ratio(today());if(y>1&&x===y){toast('Alles geschafft für heute.');funkeln()}};
-const A={tab(b){if(b.dataset.t==='mehr'){mt='tag';wHeute()}go(b.dataset.t)},acc(b){const g=b.dataset.g,k=b.dataset.k;AO[g]=AO[g]===k?'':k;oT=op=null;draw()},togoal(b){pid=b.dataset.id;go('ziel')},wup(b){const d=V(),o=ml(day(d)),w=o+ +b.dataset.n,h=all('habit').find(x=>x.auto==='water'),N=h&&h.ml||2000;if(setDay(d,{ml:w})){const g=$('gl');g.classList.remove('pour');void g.getBoundingClientRect();g.classList.add('pour');toast(o<N&&w>=N?'Geschafft: '+li(w)+' Liter':'+ '+b.dataset.n+' ml',()=>setDay(d,{ml:o}))}},wdn(){setDay(V(),{ml:Math.max(0,ml(day(V()))-100)})},dall(){dayAll=!dayAll;draw()},mt(b){mt=b.dataset.k;if(b.dataset.neu)wHeute();op=null;go('mehr')},
+
+/* Fokus-Timer (Pomodoro): Zeit über Ziel-Zeitstempel, damit Hintergrund und Neuladen stimmen.
+   Eigener Speicher, unabhängig von den Planer-Daten. */
+const POM_PRE={'15/3':[15,3,10],'25/5':[25,5,15],'50/10':[50,10,20]};
+let pom={pre:'25/5',ph:'fokus',run:false,end:0,rest:25*60e3,runde:0,label:''};
+try{const p=JSON.parse(localStorage.getItem('py_pomodoro')||'null');if(p&&POM_PRE[p.pre])pom={...pom,...p}}catch(x){}
+const pomDauer=()=>{const[f,b,l]=POM_PRE[pom.pre];return(pom.ph==='fokus'?f:pom.ph==='pause'?b:l)*60e3},
+ pomRest=()=>pom.run?Math.max(0,pom.end-Date.now()):pom.rest,
+ pomName=()=>pom.ph==='fokus'?'Fokus':pom.ph==='pause'?'Pause':'Lange Pause',
+ pomStand=()=>pom.run?pomName()+' läuft':pom.runde?pom.runde+' von 4 Runden':'',
+ pomSichern=()=>{try{localStorage.setItem('py_pomodoro',JSON.stringify(pom))}catch(x){}};
+let pomAC=null;
+function pomAudio(){try{pomAC=pomAC||new(window.AudioContext||window.webkitAudioContext)();if(pomAC.state==='suspended')pomAC.resume()}catch(x){}}
+function pomTon(){try{pomAudio();if(!pomAC)return;
+ const t=pomAC.currentTime;[523.25,783.99].forEach((f,i)=>{const o=pomAC.createOscillator(),g=pomAC.createGain();o.type='sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0,t+i*.28);g.gain.linearRampToValueAtTime(.14,t+i*.28+.04);g.gain.exponentialRampToValueAtTime(.0001,t+i*.28+1.1);
+  o.connect(g).connect(pomAC.destination);o.start(t+i*.28);o.stop(t+i*.28+1.2)})}catch(x){}}
+function pomWeiter(auto,zaehlen=true){
+ if(pom.ph==='fokus'){if(zaehlen)pom.runde++;pom.ph=pom.runde>=4?'lang':'pause'}
+ else{if(pom.ph==='lang')pom.runde=0;pom.ph='fokus'}
+ pom.rest=pomDauer();pom.run=!!auto;pom.end=auto?Date.now()+pom.rest:0;pomSichern();pomZeig()}
+function pomFertig(){
+ const warFokus=pom.ph==='fokus',letzte=warFokus&&pom.runde>=3;
+ pomTon();if(navigator.vibrate)navigator.vibrate([120,60,120]);
+ toast(warFokus?(letzte?'Vier Runden geschafft. Lange Pause verdient. 🌿':'Fokus-Runde geschafft. Zeit für eine Pause. 🌿'):'Pause vorbei. Bereit für die nächste Runde? 🍅');
+ /* Pause startet von allein, Fokus wartet auf ihren Start. Nach langer Pause ist Schluss. */
+ pomWeiter(warFokus);
+ if(tab==='heute')draw()}
+function pomTick(){
+ if(pom.run&&pomRest()<=0){pomFertig();return}
+ pomZeig()}
+function pomZeig(){
+ const z=$('pom-zeit');if(!z)return;
+ const rest=pomRest(),s=Math.ceil(rest/1000),mm=String(Math.floor(s/60)).padStart(2,'0'),ss=String(s%60).padStart(2,'0');
+ z.textContent=mm+':'+ss;$('pom-ph').textContent=pomName();
+ const ring=$('pom-ring'),C=2*Math.PI*46;ring.style.strokeDasharray=C;
+ ring.style.strokeDashoffset=(C*(1-(pomDauer()?rest/pomDauer():0))).toFixed(1);
+ $('w-pom').classList.toggle('pause',pom.ph!=='fokus'||!pom.run);
+ $('pom-go').textContent=pom.run?'Anhalten':(rest<pomDauer()?'Weiter geht’s':'Starten');
+ $('pom-titel').textContent=pom.ph==='fokus'
+  ?(pom.run?'Du bist im Fokus. Runde '+(pom.runde+1)+' von 4.':pom.runde?'Runde '+(pom.runde+1)+' von 4 wartet auf dich.':'Bereit für eine Fokus-Runde?')
+  :(pom.ph==='lang'?'Lange Pause. Atmen, Wasser, bewegen.':'Kurze Pause. Augen weg vom Bildschirm.');
+ [...$('pom-dots').children].forEach((d,i)=>d.className=i<pom.runde?'on':'');
+ document.querySelectorAll('.pomc').forEach(c=>c.setAttribute('aria-pressed',c.dataset.n===pom.pre));
+ const inp=$('pom-label');if(document.activeElement!==inp&&inp.value!==pom.label)inp.value=pom.label||'';
+ document.title=pom.run?mm+':'+ss+' · '+pomName()+' – Project You':'Project You'}
+setInterval(pomTick,500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pomTick()});
+document.addEventListener('input',e=>{if(e.target.id==='pom-label'){pom.label=e.target.value;pomSichern()}});
+const A={pomgo(){if(pom.run){pom.rest=pomRest();pom.run=false}else{pomAudio();pom.end=Date.now()+pom.rest;pom.run=true}pomSichern();pomZeig();draw()},pomskip(){pomWeiter(false,false);draw()},pomreset(){pom.ph='fokus';pom.run=false;pom.runde=0;pom.rest=pomDauer();pomSichern();pomZeig();draw()},pompre(b){pom.pre=b.dataset.n;pom.ph='fokus';pom.run=false;pom.runde=0;pom.rest=pomDauer();pomSichern();pomZeig();draw()},tab(b){if(b.dataset.t==='mehr'){mt='tag';wHeute()}go(b.dataset.t)},acc(b){const g=b.dataset.g,k=b.dataset.k;AO[g]=AO[g]===k?'':k;oT=op=null;draw()},togoal(b){pid=b.dataset.id;go('ziel')},wup(b){const d=V(),o=ml(day(d)),w=o+ +b.dataset.n,h=all('habit').find(x=>x.auto==='water'),N=h&&h.ml||2000;if(setDay(d,{ml:w})){const g=$('gl');g.classList.remove('pour');void g.getBoundingClientRect();g.classList.add('pour');toast(o<N&&w>=N?'Geschafft: '+li(w)+' Liter':'+ '+b.dataset.n+' ml',()=>setDay(d,{ml:o}))}},wdn(){setDay(V(),{ml:Math.max(0,ml(day(V()))-100)})},dall(){dayAll=!dayAll;draw()},mt(b){mt=b.dataset.k;if(b.dataset.neu)wHeute();op=null;go('mehr')},
  unfold(b){un[b.dataset.w]=1;draw()},
  inst(){dk0.install.request().then(s=>{inst=s==='installed'?'installed':'available';draw();if(s==='installed')toast('Die App wird installiert.')}).catch(()=>toast('Das ging gerade nicht.'))},
  dkon(){dk.permissions.request(['menu-bar','notifications']).then(s=>{dks=s;draw()}).catch(()=>toast('Das ging gerade nicht.'))},
