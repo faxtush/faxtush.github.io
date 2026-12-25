@@ -106,8 +106,11 @@ const A={tab(b){if(b.dataset.t==='mehr'){mt='tag';wHeute()}go(b.dataset.t)},acc(
  step(b){const g=hole(b.dataset.id);if(!g)return;const n=+b.dataset.n,st=g.steps.map((s,i)=>i===n?{...s,d:s.d?null:today()}:s),al=g.type==='task'&&!g.done&&st[n].d&&st.every(s=>s.d);upd(g.id,{steps:st,...(al?{done:true,doneAt:today()}:{})});if(al){oT=null;draw();toast('Erledigt.',()=>upd(g.id,{steps:g.steps,done:false,doneAt:null}))}},
  /* Kacheln anordnen */
  ord(b){if($('d-look').open)$('d-look').close();if(!OM){if(b)scrollTo(0,0);if((b&&b.dataset.w==='heute')||!kannOM()||(tab==='heute'&&vd))go('heute');bea=false;omF='';OM=true;document.addEventListener('touchmove',zBlock,{passive:false})}else{OM=false;omF='';place.s='';document.removeEventListener('touchmove',zBlock)}draw()},
- kweg(b){const e=kEl(b.dataset.k);if(e)zFlip(()=>LA().append(e));kSichern();draw()},kher(b){const k=b.dataset.k,e=kEl(k),i=aufH()?Math.max(0,KV[gk()].split('|').findIndex(a=>a.split(',').includes(k))):SP().length-1;if(!e)return;zFlip(()=>SP()[i].append(e));kSichern();draw();e.scrollIntoView({block:'center',behavior:ruhe()?'auto':'smooth'})},
- kreset(){if(S.items.has('kacheln'))upd('kacheln',{[kF()]:null});OM=false;place.s='';omF='';if(aufH())place();OM=true;draw();toast('Alles steht wieder wie am Anfang.')},omf(){OM?A.ord():A.bea()},
+ kweg(b){const e=kEl(b.dataset.k);if(e)zFlip(()=>LA().append(e));kSichern();draw()},kher(b){const k=b.dataset.k,e=kEl(k),i=aufH()?Math.max(0,KV[gk()].split('|').findIndex(a=>a.split(',').includes(k))):SP().length-1;if(!e)return;zFlip(()=>k==='top'?SP()[0].prepend(e):SP()[i].append(e));kSichern();draw();e.scrollIntoView({block:'center',behavior:ruhe()?'auto':'smooth'})},
+ /* Größe einer Kachel: auf „Heute“ halb oder ganz, sonst eine Spalte oder die ganze Breite */
+ kgr(b){const k=b.dataset.k,e=kEl(k);if(!e)return;if(aufH()){const m=grM(),w=halb(e)?'g':'k',o=$('w-'+k),p={[gk()+'_gr']:[...m.set(k,w)].map(x=>x.join(':')).join()};zFlip(()=>{o.dataset.g=w;o.classList.toggle('half',w==='k');if($('v-'+k))o.classList.toggle('vo',w!=='k')});S.items.has('kacheln')?upd('kacheln',p):put({type:'set',...p},'kacheln');draw();return}
+  const s=SP(),zo=s.find(istZo);if(!zo)return;zFlip(()=>e.parentNode===zo?s[1].prepend(e):zo.append(e));kSichern();draw()},
+ kreset(){if(S.items.has('kacheln'))upd('kacheln',{[kF()]:null,...(aufH()?{[gk()+'_gr']:null}:{})});OM=false;place.s='';omF='';if(aufH())place();OM=true;draw();toast('Alles steht wieder wie am Anfang.')},omf(){OM?A.ord():A.bea()},
  /* Abhaken direkt auf einer Bereichs-Kachel */
  lhak(b){A.tick(b)},
  /* Lebensbereiche ändern */
@@ -153,7 +156,7 @@ function zAend(p,fn,leer){const[g,r]=zPfad(p);if(!g)return;const k=r[0],v=struct
 function umben(alt,neu){if(!alt||!neu||alt===neu)return;const G=all('goal').filter(g=>gL(g)===alt||(g.lists||[]).includes(alt));all('task').filter(x=>x.list===alt).forEach(x=>upd(x.id,{list:neu}));
  for(const g of G){const p={},l=g.lists||[];if(g.sub===alt)p.sub=neu;if(l.includes(alt))p.lists=l.map(x=>x===alt?neu:x);if(!p.sub&&!p.lists)p[g.parent?'text':'lists']=g.parent?neu:[neu];upd(g.id,p)}
  /* Die Kachel behält ihren Platz */
- const K=S.items.get('kacheln'),p={},a=lK(alt),q=lK(neu);if(K)for(const k in K)if(typeof K[k]==='string'&&K[k].includes(a)){const w=K[k].split(/([,|~])/).map(x=>x===a?q:x).join('');if(w!==K[k])p[k]=w}if(Object.keys(p).length)upd('kacheln',p);
+ const K=S.items.get('kacheln'),p={},a=lK(alt),q=lK(neu);if(K)for(const k in K)if(typeof K[k]==='string'&&K[k].includes(a)){const w=K[k].split(/([,|~^])/).map(x=>x===a?q:x).join('');if(w!==K[k])p[k]=w}if(Object.keys(p).length)upd('kacheln',p);
  if(LD().some(x=>x.n===alt))setListen(LD().map(x=>x.n===alt?{...x,n:neu}:x))}
 function zSpeichern(t){const p=t.dataset.zf,w=t.value.trim(),[g,r]=zPfad(p);if(!g)return;const l=r[r.length-1];
  if(l==='anzahl'){const n=Math.min(60,Math.max(1,Math.round(+w)||1)),a=g.steps||[],m=/^(.*?)\s*\d+$/.exec((a[0]||{}).t||'Tag 1');t.value=n;upd(g.id,{steps:Array.from({length:n},(_,i)=>a[i]||{t:(m?m[1]:'Tag')+' '+(i+1),d:null})});return}
