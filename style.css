@@ -149,3 +149,4 @@ body.zu{padding:0;min-height:100vh;display:grid;place-items:center;text-align:ce
 @media(max-width:699px){#lt{grid-auto-columns:auto}#lt button{padding:0 4px}}
 :root[data-gr="1"] #side [data-a=togoal] small{display:none}
 #fr-l textarea{resize:none;overflow:hidden}
+.zd,.zk{white-space:pre-line}.pkte{display:inline-grid;gap:4px;text-align:left;white-space:normal}.pkte>span{padding-left:15px;position:relative}.pkte>span::before{content:"";position:absolute;left:2px;top:.55em;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
