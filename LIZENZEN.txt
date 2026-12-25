@@ -2,6 +2,7 @@ Project You
 
 Schriften, alle unter der SIL Open Font License 1.1: Space Grotesk, Instrument Serif, Outfit, Fraunces, Nunito, Quicksand
 Zahnrad: Phosphor Icons, MIT License, Copyright (c) 2023 Phosphor Icons
+Wetterdaten: Open-Meteo.com, CC BY 4.0, https://open-meteo.com/
 
 Diese Seite enthält keine persönlichen Daten. Alle Einträge liegen im Browser auf dem eigenen Gerät
 und auf Wunsch verschlüsselt in einem eigenen Gist.
