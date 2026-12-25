@@ -7,7 +7,7 @@ BUNT = dict(a1='#12b9a6', a2='#ff7a2e', a3='#3f6bff', a4='#8b45ff', a5='#ff4fa0'
 G = lambda h, d=None: (h, h if d is None else d)
 D = {
  '1': dict(
-  bg=G('#f3f4f9', '#06070d'), k=G('#ffffff', '#141622'), k2=G('#ffffff', '#2b2f46'), bo=G('transparent'), **{'in': G('#eff1fa', '#1f2233')}, ink=G('#0d0f1a', '#ffffff'), mut=G('#5f647b', '#9da3bb'), rg=G('#7f87a8', '#6b7299'),
+  lrd=G('#080a2e'), bg=G('#f3f4f9', '#06070d'), k=G('#ffffff', '#141622'), k2=G('#ffffff', '#2b2f46'), bo=G('transparent'), **{'in': G('#eff1fa', '#1f2233')}, ink=G('#0d0f1a', '#ffffff'), mut=G('#5f647b', '#9da3bb'), rg=G('#7f87a8', '#6b7299'),
   ac=G('#4536e6', '#a79dff'), wa=G('#c9152f', '#ff7d85'), tr=G('#e0e3f0', '#2a2e44'), pr=G(LILA), prb=G(LILA), prc=G('#ffffff'), pl=G(LILA), plc=G('#ffffff'), sh=G('0 6px 22px rgb(30 40 110/.07)', 'none'),
   hb=G('radial-gradient(75% 85% at 100% 0,#2fe6d0 0,rgb(47 230 208/0) 70%),radial-gradient(80% 80% at 105% 95%,#ff5fae 0,rgb(255 95 174/0) 68%),radial-gradient(90% 100% at 0 110%,#7a35ff 0,rgb(122 53 255/0) 75%),#2f55ff'), hbo=G('transparent'), hsh=G('0 16px 40px rgb(80 60 255/.3)', '0 16px 50px rgb(80 60 255/.34)'),
   hi=G('#ffffff'), hm=G('#ffffff'), hf=G('rgb(255 255 255/.2)'), hrg=G('rgb(255 255 255/.85)'), hpr=G('#ffffff'), hpc=G('#4536e6'), hgo=G('#ffffff'), hgc=G('#3525d8'), hz=G('#ffffff'), hbf=G('rgb(255 255 255/.25)'), on=G('#ffffff'),
@@ -18,7 +18,7 @@ D = {
   sb=G('#ffffff', '#0e1019'), sbf=G('none'), nv=G('rgb(255 255 255/.94)', 'rgb(37 41 64/.96)'), na=G('#eceefa', '#474e76'), nc=G('#0d0f1a', '#ffffff'), ni2=G('#5f647b', '#a9afc8'),
   dlg=G('#f3f4f9', '#11131d'), feld=G('#ffffff', '#222639'), tost=G('#0d0f1a', '#ffffff'), tink=G('#ffffff', '#0d0f1a'), ok=G('#fff'), **{k: G(v) for k, v in BUNT.items()}),
  '2': dict(
-  bg=G('#ffffff', '#000000'), k=G('#f3f3f1', '#161616'), k2=G('#f3f3f1', '#333333'), bo=G('transparent'), **{'in': G('#ffffff', '#262626')}, ink=G('#0a0a0a', '#ffffff'), mut=G('#62625f', '#a0a09c'), rg=G('#878782', '#767672'),
+  lrd=G('#ffffff', '#0a0a0a'), bg=G('#ffffff', '#000000'), k=G('#f3f3f1', '#161616'), k2=G('#f3f3f1', '#333333'), bo=G('transparent'), **{'in': G('#ffffff', '#262626')}, ink=G('#0a0a0a', '#ffffff'), mut=G('#62625f', '#a0a09c'), rg=G('#878782', '#767672'),
   ac=G('#0a0a0a', NEON), wa=G('#c9152f', '#ff7d85'), tr=G('#dededa', '#333331'), pr=G('#0a0a0a', NEON), prb=G('#0a0a0a', NEON), prc=G(NEON, '#0a0a0a'), pl=G(NEON), plc=G('#0a0a0a'), sh=G('none'),
   hb=G('#0a0a0a', NEON), hbo=G('transparent'), hsh=G('none'), hi=G('#ffffff', '#0a0a0a'), hm=G('#b0b0ab', '#3a4414'), hf=G('#242422', '#dfff80'), hrg=G('#7c7c76', '#6f8a1c'), hpr=G(NEON, '#0a0a0a'), hpc=G('#0a0a0a', NEON), hgo=G(NEON, '#0a0a0a'), hgc=G('#0a0a0a', NEON), hz=G(NEON, '#0a0a0a'), hbf=G('#2e2e2c', '#a5d420'), on=G('#ffffff'),
   sel=G('#0a0a0a', NEON), sec=G('#ffffff', '#0a0a0a'), ses=G(NEON, '#0a0a0a'),
@@ -28,7 +28,7 @@ D = {
   sb=G('#f3f3f1', '#101010'), sbf=G('none'), nv=G('rgb(10 10 10/.95)', 'rgb(30 30 30/.95)'), na=G('#30302e', '#3c3c3a'), nc=G('#ffffff'), ni2=G('#b4b4af', '#b0b0ab'),
   dlg=G('#ffffff', '#111111'), feld=G('#f0f0ee', '#262626'), tost=G('#0a0a0a', '#ffffff'), tink=G('#ffffff', '#0a0a0a'), ok=G('#c9ff2e', '#0a0a0a'), **{f'a{i}': G('#0a0a0a', NEON) for i in range(1, 11)}),
  '3': dict(
-  bg=G('#e9eefc', '#05060f'), k=G('rgb(255 255 255/.58)', 'rgb(255 255 255/.085)'), k2=G('rgb(84 84 200/.09)', 'rgb(255 255 255/.12)'), bo=G('rgb(255 255 255/.92)', 'rgb(255 255 255/.16)'), **{'in': G('rgb(255 255 255/.74)', 'rgb(255 255 255/.11)')}, ink=G('#0e1230', '#ffffff'), mut=G('#40476b', '#ced4f4'), rg=G('#6c75a6', '#a3aade'),
+  lrd=G('#080a2e'), bg=G('#e9eefc', '#05060f'), k=G('rgb(255 255 255/.58)', 'rgb(255 255 255/.085)'), k2=G('rgb(84 84 200/.09)', 'rgb(255 255 255/.12)'), bo=G('rgb(255 255 255/.92)', 'rgb(255 255 255/.16)'), **{'in': G('rgb(255 255 255/.74)', 'rgb(255 255 255/.11)')}, ink=G('#0e1230', '#ffffff'), mut=G('#40476b', '#ced4f4'), rg=G('#6c75a6', '#a3aade'),
   ac=G('#3f2eec', '#d2d7ff'), wa=G('#b00d32', '#ffc9cd'), tr=G('rgb(110 120 190/.24)', 'rgb(160 170 240/.24)'), pr=G(KEGEL), prb=G(GLASB), prc=G('#ffffff'), pl=G(KEGEL), plc=G('#ffffff'), sh=G('none'),
   b1=G('#8fbdff', 'rgb(29 60 255/.58)'), b2=G('#cbaaff', 'rgb(118 34 250/.55)'), b3=G('#98f0de', 'rgb(0 127 140/.48)'), b4=G('#ffb8de', 'rgb(192 29 125/.5)'),
   hb=G('rgb(255 255 255/.58)', 'rgb(255 255 255/.09)'), hbo=G('rgb(255 255 255/.92)', 'rgb(255 255 255/.17)'), hsh=G('0 18px 50px rgb(70 70 200/.15)', '0 18px 50px rgb(0 0 0/.3)'), hi=G('#0e1230', '#ffffff'), hm=G('#40476b', '#ced4f4'), hf=G('rgb(255 255 255/.74)', 'rgb(255 255 255/.11)'), hrg=G('#6c75a6', '#a3aade'), hpr=G(KEGEL), hpc=G('#ffffff'), hgo=G(GLASB), hgc=G('#ffffff'), hz=G('#3f2eec', '#d2d7ff'), hbf=G('rgb(110 120 190/.24)'), on=G('#f8f9ff', '#10122a'),

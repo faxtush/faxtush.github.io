@@ -38,7 +38,7 @@ const tx=s=>esc(s).replace(/(\d) (Min|Std|g|l|ml)\b/g,'$1&nbsp;$2');
 const nm=x=>esc((x.emo?x.emo+' ':'')+x.text),cutE=t=>{const m=t.match(EM);return m&&t.length>m[0].length?{emo:m[1],text:t.slice(m[0].length)}:{emo:null,text:t}};
 
 const S={items:new Map,days:new Map},raw={items:null,days:null},known=new Set,pend={},que={};
-let AO={},tab='heute',pid=null,dayAll=false,mt='tag',lt='geplant',oT=null,op=null,vd=null,wpd=(new Date().getDay()+6)%7,wk=0,mo=0,drafts={},col=null,fresh=false,ask=null,ed=null,et=null,prev=[],jt=null,busy=false,cur=today(),ready=false,wo=0,just={},vor={},ee=null,el='',ne={goal:null},EP=null,lie=null,dk=null,dks={},inst='';
+let MZ=null,AO={},tab='heute',pid=null,dayAll=false,mt='tag',lt='geplant',oT=null,op=null,vd=null,wpd=(new Date().getDay()+6)%7,wk=0,mo=0,drafts={},col=null,fresh=false,ask=null,ed=null,et=null,prev=[],jt=null,busy=false,cur=today(),ready=false,wo=0,just={},vor={},ee=null,el='',ne={goal:null},EP=null,lie=null,dk=null,dks={},inst='';
 const un={},fa={},told=new Set;
 const deep=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])?deep(o[k]||{},b[k]):b[k];return o};
 const all=t=>[...S.items.values()].filter(x=>x.type===t).sort((a,b)=>(a.at||0)-(b.at||0)),day=(d=today())=>S.days.get(d)||{},V=()=>vd||today(),dOf=b=>{const c=b.closest('[data-tag]');return c?c.dataset.tag:today()};
@@ -89,7 +89,9 @@ const ul=(a,o)=>`<ul class="fl">${a.map(x=>tr(x,o)).join('')}</ul>`,nz=(a,b)=>(a
 const runs=(b,d)=>(b.days||[]).includes((pd(d).getDay()+6)%7)&&!(b.from&&d<b.from)&&!(b.until&&d>b.until)&&!(b.every===2&&b.from&&Math.round((monday(pd(d))-monday(pd(b.from)))/6048e5)%2);
 const byT=(a,b)=>(a.start||'')<(b.start||'')?-1:(a.start||'')>(b.start||'')?1:0,planAll=d=>all('block').filter(b=>runs(b,d)).sort(byT),plan=d=>planAll(d).filter(b=>!(day(d).sk||{})[b.id]),isPin=b=>b.pin||!b.start;
 const ratio=d=>{const p=day(d).p||{};if(day(d).kl){const a=pins(d),k=KS(),q=day(d).ks||{};return[a.filter(b=>p[b.id]).length+k.filter((_,i)=>q[i]).length,a.length+k.length]}const a=plan(d),t=aufg().filter(x=>x.date===d);return[a.filter(b=>p[b.id]).length+t.filter(x=>x.done).length,a.length+t.length]};
-const AR=()=>all('goal').filter(g=>!g.parent),KI=x=>all('goal').filter(g=>g.parent===x.id),hue=g=>`var(--a${g.k>0&&g.k<11?g.k:Math.max(0,AR().indexOf(g))%10+1})`,arO=id=>{const g=id&&S.items.get(id);return g&&g.type==='goal'?g:null},bh=b=>{const g=arO(b.goal);return g?hue(g):''};
+/* Die Reihenfolge der Bereiche (Feld „ber“) gilt überall: im Menü, im Lebensrad und auf der Seite mit allen Bereichen */
+const ARn=()=>all('goal').filter(g=>!g.parent),AR=()=>{const o=String((S.items.get('kacheln')||{}).ber||'').split(',').filter(Boolean),r=o.length?o:folge('leben');if(!r)return ARn();const p=g=>{const i=r.indexOf(g.id);return i<0?1e6:i};return ARn().sort((a,b)=>p(a)-p(b))},
+ setBer=l=>{const ber=l.join();S.items.has('kacheln')?upd('kacheln',{ber}):put({type:'set',ber},'kacheln')},KI=x=>all('goal').filter(g=>g.parent===x.id),hue=g=>`var(--a${g.k>0&&g.k<11?g.k:Math.max(0,ARn().indexOf(g))%10+1})`,arO=id=>{const g=id&&S.items.get(id);return g&&g.type==='goal'?g:null},bh=b=>{const g=arO(b.goal);return g?hue(g):''};
 const phNow=g=>(g.phases||[]).findIndex(f=>f.to>=today()),
  /* Spätere Abschnitte im Zeitplan sind noch nicht dran */
  spaet=x=>{if(x.ph===undefined||x.date||x.done)return false;const n=phNow(S.items.get(x.g));return n>=0&&x.ph>n},dran=x=>!x.done&&!spaet(x),

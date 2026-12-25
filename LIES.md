@@ -6,8 +6,8 @@ Hier stehen keine persönlichen Daten und keine Schlüssel, und es sollen auch n
 | Datei | Inhalt |
 |---|---|
 | `teil_a.js` | Hilfen, Daten, gemeinsame Punkte von „Listen“ und „Leben“, Zeilen |
-| `zeichnen.js` | alle Ansichten: Heute, Tag, Woche, Listen, Leben, Kacheln verschieben |
-| `teil_b.js` | Lebensrad, Rückblick, Formulare (F), Aktionen (A), Start |
+| `zeichnen.js` | alle Ansichten: Heute, Tag, Woche, Listen, Bereiche, Wetter, Himmel der Gebete, Kacheln verschieben |
+| `teil_b.js` | Lebensrad und Säulen in 3D, Überblick, Formulare (F), Aktionen (A), Start |
 | `page.html`, `style.css`, `designs.py` | Seite, Stil, drei Designs |
 | `eigen.js` | nur eigene App: Speicher, Abgleich, Einrichten, Post von Claude, neue Fassungen |
 | `bauen.py`, `zusammen.sh` | Bau |
@@ -25,3 +25,5 @@ Hier stehen keine persönlichen Daten und keine Schlüssel, und es sollen auch n
 ## Daten
 Einträge haben `type`: block (Wochenplan), task, shop, habit, goal, set, klein. Tage liegen unter `lists/days/JJJJ-MM-TT`.
 Schritte (`steps`) und Zeitplan (`phases`) stehen beim Bereich (`goal`), erscheinen aber überall als Aufgaben. Ihre id ist der Weg, zum Beispiel `ziel1|phases|0|steps|2`. `aufg()` liefert alles zusammen, `hole(id)` einen Punkt, `upd(id, …)` ändert ihn an der richtigen Stelle.
+
+Eigene Überschriften auf „Heute“ stehen im Eintrag `namen` (`task_n`, `task_e` …), die Reihenfolge der Bereiche in `kacheln.ber`. Das Wetter kommt in der eigenen App von Open-Meteo und liegt nur im Browser (`project-you-wetter`), es wird nicht abgeglichen.
