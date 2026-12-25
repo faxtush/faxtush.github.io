@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Project You</title>
 <meta name="description" content="Persönlicher Tagesplaner">
-<meta name="robots" content="noindex"><meta name="fassung" content="b1d47d8cb8">
+<meta name="robots" content="noindex"><meta name="fassung" content="4e443166b3">
 <meta name="theme-color" content="#e9eefc" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#05060f" media="(prefers-color-scheme:dark)">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Project You"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png">
@@ -419,6 +419,60 @@ html,body{overscroll-behavior-x:none}dialog{overscroll-behavior:contain}
 :root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wf i{background:color-mix(in srgb,var(--hm) 72%,var(--hi))}
 /* Fällige Kachel (z. B. Supplements): Schatten in Akzentfarbe statt festem Violett */
 .due{box-shadow:0 0 0 2.5px var(--ac),0 14px 40px color-mix(in srgb,var(--ac) 26%,transparent)}
+
+/* Akzentfarbe öfter: jede Kachel bekommt einen Akzent-Touch.
+   --pl ist die helle, sichtbare Akzentfarbe (z. B. Buttergelb bei Lavendel),
+   --plc die dazu passende Textfarbe; --ac bleibt die dunklere Variante für Text. */
+/* Akzentstreifen vor jedem Kachel-Titel */
+.w .wh h3::before{content:"";width:4px;height:18px;border-radius:99px;background:var(--pl);flex:none;align-self:center}
+.w .wh .ct{color:var(--ac);font-weight:700}
+/* Stimmung: gewählte Stufe in Akzentfarbe statt Zweitfarbe */
+.mood [aria-pressed=true]{background:var(--pl)}
+.mood [aria-pressed=true] small{color:var(--plc)}
+/* Jetzt/Wetter-Karte: Beschriftung als Akzent-Pille */
+#w-now #hl{background:var(--pl);color:var(--plc);border-radius:99px;padding:3px 13px;font-weight:700}
+/* Fokus: Ring, Punkte, Auswahl und Start in Akzentfarbe */
+:root:is([data-c="2"],[data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .pomr .prg{stroke:var(--pl)}
+#w-pom:not(.pause) .pomd i.on{background:var(--pl);border-color:var(--pl)}
+.pomc[aria-pressed=true]{border-color:var(--pl);box-shadow:inset 0 0 0 1px var(--pl)}
+#w-pom .pomb .go{background:var(--pl);color:var(--plc)}
+/* Wasser bleibt blau, nur der mittlere Knopf (+250) trägt die Akzentfarbe */
+#w-was .pl button:nth-child(2){background:var(--pl);color:var(--plc)}
+/* Schlaf: Plus-Knopf in Akzentfarbe (Balken heute und Sterne sind es schon) */
+#w-sch .pl button:last-child,:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) #w-sch .pl button:last-child{background:var(--pl);color:var(--plc)}
+/* Gebete: abgehakte Gebete in Akzentfarbe */
+.pt [aria-pressed=true] i{background:var(--pl);border-color:transparent;color:var(--plc)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) #w-geb.hmi .pt [aria-pressed=true] i{background:var(--pl);border-color:transparent;color:var(--plc)!important}
+/* Aufgaben, Supplements, Listen: Häkchen in Akzentfarbe */
+[aria-pressed=true]>i{background:var(--pl);color:var(--plc)!important}
+/* Routinen: erledigte Gewohnheit in Akzentfarbe */
+.eb[aria-pressed=true]{background:var(--pl)}
+/* Projekt und Fortschritt: Balken und Punkte in Akzentfarbe */
+.bar i{background:var(--pl)}
+.dots .on{background:var(--pl)}
+/* Journal: Schreibfeld bekommt beim Tippen einen Akzentrahmen */
+#w-jrn textarea:focus{outline:2px solid var(--pl);outline-offset:1px}
+/* Navigation und Auswahl: aktive Stufe mit Akzentlinie */
+#nav button[aria-current=page]{box-shadow:inset 0 -3px 0 var(--pl)}
+.seg button[aria-pressed=true]{box-shadow:inset 0 -3px 0 var(--pl)}
+.wk .td{box-shadow:inset 0 -3px 0 var(--pl)}
+/* Wetter-Icon wieder in natürlichen Farben und präsenter, Hintergrund bleibt Designfarbe */
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi{filter:saturate(1.18) drop-shadow(0 6px 10px rgb(38 64 140/.38))}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi defs linearGradient:nth-of-type(1) stop:first-child{stop-color:#FFD54A}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi defs linearGradient:nth-of-type(1) stop:last-child{stop-color:#FF9A3D}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi defs linearGradient:nth-of-type(2) stop:first-child{stop-color:#FFE9A8}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi defs linearGradient:nth-of-type(2) stop:last-child{stop-color:#FFC24D}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi defs linearGradient:nth-of-type(3) stop:first-child{stop-color:#FFFFFF}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi defs linearGradient:nth-of-type(3) stop:last-child{stop-color:#A9C2F2}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi .wso path{stroke:#FFB02E}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi .wst{fill:#FFD66B}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi .wtr{stroke:#4C8DFF}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi .wfl{fill:#8FB4FF}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi .wne{stroke:#B9CBEF}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxb{--wc:color-mix(in srgb,#5b8cff 68%,var(--hi))}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wz i{background:#FFD66B}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .ws i{background:radial-gradient(closest-side,rgb(255 190 70/.42),transparent)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wf i{background:color-mix(in srgb,#9fb6ea 75%,var(--hi))}
 </style>
 <script>{const e=document.documentElement.dataset;e.c='3';e.f='E';try{const l=JSON.parse(localStorage.getItem('project-you-look'));if(l){if(/^[1-9]$/.test(l.c)){e.c=l.c;if(/^[A-O]$/.test(l.f))e.f=l.f==='J'?'E':l.f}if(/^(auto|hell|dunkel)$/.test(l.m))e.m=l.m;if(l.g>=80&&l.g<=150){e.g=l.g;if(l.g>=120)e.gr='1';const s=document.documentElement.style;s.setProperty('--z',l.g/100);s.setProperty('--zz',1+(l.g/100-1)*.62)}}}catch(x){}}</script>
 </head>
