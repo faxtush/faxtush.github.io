@@ -7,9 +7,10 @@ Hier stehen keine persönlichen Daten und keine Schlüssel, und es sollen auch n
 |---|---|
 | `teil_a.js` | Hilfen, Daten, gemeinsame Punkte von „Listen“ und „Leben“, Zeilen |
 | `zeichnen.js` | alle Ansichten: Heute, Tag, Woche, Listen, Bereiche, Wetter, Himmel der Gebete, Kacheln verschieben |
+| `klug.js` | Datum im Text, Wiederholungen, islamischer Kalender, Suche, Treppe im Zeitplan, Regale im Einkaufszettel, Glasperlen |
 | `teil_b.js` | Lebensrad und Säulen in 3D, Überblick, Formulare (F), Aktionen (A), Start |
 | `page.html`, `style.css`, `designs.py` | Seite, Stil, drei Designs |
-| `eigen.js` | nur eigene App: Speicher, Abgleich, Einrichten, Post von Claude, neue Fassungen |
+| `eigen.js` | nur eigene App: Speicher, Abgleich, Papierkorb, Einrichten, Post von Claude, neue Fassungen |
 | `bauen.py`, `zusammen.sh` | Bau |
 | `post.py` | Einträge verschlüsselt an die App schicken |
 
@@ -27,3 +28,10 @@ Einträge haben `type`: block (Wochenplan), task, shop, habit, goal, set, klein.
 Schritte (`steps`) und Zeitplan (`phases`) stehen beim Bereich (`goal`), erscheinen aber überall als Aufgaben. Ihre id ist der Weg, zum Beispiel `ziel1|phases|0|steps|2`. `aufg()` liefert alles zusammen, `hole(id)` einen Punkt, `upd(id, …)` ändert ihn an der richtigen Stelle.
 
 Eigene Überschriften auf „Heute“ stehen im Eintrag `namen` (`task_n`, `task_e` …), die Reihenfolge der Bereiche in `kacheln.ber`. Das Wetter kommt in der eigenen App von Open-Meteo und liegt nur im Browser (`project-you-wetter`), es wird nicht abgeglichen.
+
+Wiederkehrende Aufgaben haben `wdh` (`t`, `w`, `2w`, `m`). Beim Abhaken entsteht die nächste, Rückgängig nimmt sie wieder weg. Einkäufe haben auf Wunsch `reg` (Regal), sonst rät `regalVon`.
+
+Papierkorb und Tageskopien liegen nur auf dem jeweiligen Gerät in der IndexedDB `project-you`: `korb` hebt Gelöschtes 30 Tage auf, `tag` eine Kopie pro Tag, 14 Tage lang.
+
+## Fenster
+Wer ein Fenster wegwischt oder daneben tippt, speichert Änderungen (`wegD`). „Schließen“ und Escape verwerfen sie.
