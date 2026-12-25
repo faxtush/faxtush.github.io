@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Project You</title>
 <meta name="description" content="Persönlicher Tagesplaner">
-<meta name="robots" content="noindex"><meta name="fassung" content="4e443166b3">
+<meta name="robots" content="noindex"><meta name="fassung" content="8dd9ab8408">
 <meta name="theme-color" content="#e9eefc" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#05060f" media="(prefers-color-scheme:dark)">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Project You"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png">
@@ -423,9 +423,6 @@ html,body{overscroll-behavior-x:none}dialog{overscroll-behavior:contain}
 /* Akzentfarbe öfter: jede Kachel bekommt einen Akzent-Touch.
    --pl ist die helle, sichtbare Akzentfarbe (z. B. Buttergelb bei Lavendel),
    --plc die dazu passende Textfarbe; --ac bleibt die dunklere Variante für Text. */
-/* Akzentstreifen vor jedem Kachel-Titel */
-.w .wh h3::before{content:"";width:4px;height:18px;border-radius:99px;background:var(--pl);flex:none;align-self:center}
-.w .wh .ct{color:var(--ac);font-weight:700}
 /* Stimmung: gewählte Stufe in Akzentfarbe statt Zweitfarbe */
 .mood [aria-pressed=true]{background:var(--pl)}
 .mood [aria-pressed=true] small{color:var(--plc)}
