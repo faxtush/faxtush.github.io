@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Project You</title>
 <meta name="description" content="Persönlicher Tagesplaner">
-<meta name="robots" content="noindex"><meta name="fassung" content="41c24222b6">
+<meta name="robots" content="noindex"><meta name="fassung" content="b1d47d8cb8">
 <meta name="theme-color" content="#e9eefc" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#05060f" media="(prefers-color-scheme:dark)">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Project You"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png">
@@ -361,6 +361,64 @@ html,body{overscroll-behavior-x:none}dialog{overscroll-behavior:contain}
 @media(hover:hover) and (pointer:fine){.soft:hover,.go:hover,.lk button:hover,.dz button:hover,.seg button:hover,#nav button:hover{filter:brightness(.97)}:root[data-f="K"] h1,:root[data-f="K"] h2{line-height:1.18}}
 :root[data-f="K"] h1,:root[data-f="K"] h2{line-height:1.18;padding-top:.06em}
 @media(max-width:699px){:root[data-gr="1"] h1{font-size:calc(34px*var(--kk)*var(--zz))}}
+
+/* Visuelle Politur: Timer-Zeit frei im Ring, Wasser wie Wasser, Schlaf/Gebet/Wetter in Designfarben */
+/* Fokus: größerer Ring, Zeit gedeckelt, damit sie bei jeder Schrift und Schriftgröße (80–150 %) nie den Ring berührt */
+#w-pom .pom{grid-template-columns:124px minmax(0,1fr);gap:8px 18px}
+.pomr,.pomr svg{width:124px;height:124px}
+.pomz{padding:0 16px}
+.pomz b{font-size:min(calc(27px*var(--kk)*var(--zt)),30px);white-space:nowrap}
+.pomf input{min-height:44px}
+@media(max-width:380px){#w-pom .pom{grid-template-columns:108px minmax(0,1fr);gap:8px 12px}.pomr,.pomr svg{width:108px;height:108px}.pomz b{font-size:min(calc(24px*var(--kk)*var(--zt)),26px)}}
+/* Wasser: immer blau, aber mit Tiefe — helles Aqua oben, sattes Blau unten, Bläschen und Licht */
+:root[data-c]{--wf:linear-gradient(180deg,#CDEFFF 0,#8FD3F7 26%,#4FA8E8 62%,#2273C4 100%);--wt:#A5DCF9;--g1:#9AD8F8;--g2:#2E8BD2}
+@media(prefers-color-scheme:dark){:root[data-c]:not([data-theme=light]):not([data-m=hell]){--wf:linear-gradient(180deg,#5FB6EC 0,#2E8BD2 34%,#17619F 72%,#0D4476 100%);--wt:#6FC0F2;--g1:#6FC0F2;--g2:#1D6FB8}}
+:root[data-c][data-theme=dark]:not([data-m=hell]),:root:root:root[data-c][data-m=dunkel]{--wf:linear-gradient(180deg,#5FB6EC 0,#2E8BD2 34%,#17619F 72%,#0D4476 100%);--wt:#6FC0F2;--g1:#6FC0F2;--g2:#1D6FB8}
+#wf{box-shadow:inset 0 14px 22px -12px rgb(255 255 255/.75),inset 0 -18px 26px -14px rgb(6 52 105/.55)}
+#wf::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 78%,rgb(255 255 255/.5) 0 3px,transparent 4px),radial-gradient(circle at 32% 58%,rgb(255 255 255/.38) 0 2px,transparent 3px),radial-gradient(circle at 68% 84%,rgb(255 255 255/.45) 0 4px,transparent 5px),radial-gradient(circle at 82% 46%,rgb(255 255 255/.34) 0 2.5px,transparent 3.5px),radial-gradient(circle at 52% 68%,rgb(255 255 255/.3) 0 2px,transparent 3px),linear-gradient(105deg,rgb(255 255 255/.22),transparent 42%);animation:blasen 9s ease-in-out infinite alternate}
+@keyframes blasen{from{transform:translateY(4px)}to{transform:translateY(-5px)}}
+#gl .wa1{opacity:.62}
+#gl .wa2{opacity:.88}
+@media(prefers-reduced-motion:reduce){.fg svg,#wf::before,.wxb i,.wxi *{animation:none!important}}
+/* Schlaf, Gebete, Wetter: in den ruhigen Designs (4–9) aus den Designfarben statt festem Nachtblau/Violett.
+   --hb ist die Zweitfarbe, --hz/--ac der Akzent, --hi/--hm die helle Schrift darauf. */
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) #w-sch,
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) #d-w #schl{color:var(--hi);--ink:var(--hi);--mut:var(--hm);--rg:var(--hi);border-color:color-mix(in srgb,var(--hi) 24%,transparent);background:radial-gradient(circle at 16% 22%,color-mix(in srgb,var(--hz) 80%,transparent) 0 1px,transparent 1.5px),radial-gradient(circle at 62% 12%,color-mix(in srgb,var(--hi) 70%,transparent) 0 1px,transparent 1.5px),radial-gradient(circle at 88% 34%,color-mix(in srgb,var(--hz) 75%,transparent) 0 1.2px,transparent 1.7px),radial-gradient(circle at 42% 34%,color-mix(in srgb,var(--hi) 50%,transparent) 0 .8px,transparent 1.3px),radial-gradient(circle at 76% 58%,color-mix(in srgb,var(--hi) 42%,transparent) 0 .8px,transparent 1.3px),linear-gradient(160deg,color-mix(in srgb,var(--hb) 68%,#000),var(--hb) 58%,color-mix(in srgb,var(--ac) 42%,var(--hb)))}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) #w-sch .s{color:var(--hm)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) #w-sch .pl button,
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .spm button,
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .swa button{background:var(--hf);color:var(--hi);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hi) 18%,transparent)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .snw small,
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .snw .td b{color:var(--hi)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .snw i{background:linear-gradient(var(--hm),color-mix(in srgb,var(--hz) 72%,var(--hb)));box-shadow:inset 0 2px 0 color-mix(in srgb,var(--hi) 55%,transparent),0 4px 9px rgb(0 0 0/.28)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .snw .td i:not(.lr){background:linear-gradient(var(--hz),var(--ac))}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .sle .txt{color:var(--hi)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .mo3{background:radial-gradient(circle at 66% 64%,color-mix(in srgb,var(--ac) 22%,transparent) 0 9%,transparent 10%),radial-gradient(circle at 32% 70%,color-mix(in srgb,var(--ac) 18%,transparent) 0 7%,transparent 8%),radial-gradient(circle at 60% 26%,color-mix(in srgb,var(--ac) 16%,transparent) 0 6%,transparent 7%),radial-gradient(circle at 34% 28%,var(--hi),var(--hz) 52%,var(--ac));box-shadow:0 0 26px color-mix(in srgb,var(--hz) 45%,transparent),inset -5px -6px 10px color-mix(in srgb,var(--ac) 34%,transparent)}
+/* Gebete: Tagesverlauf bleibt (Dämmerung hell, Nacht tief), wird aber in die Designfarbe getönt */
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) #w-geb.hmi{background-color:var(--hb);background-blend-mode:soft-light;border-color:color-mix(in srgb,var(--hi) 32%,transparent)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .him{background-color:var(--hb)!important;background-blend-mode:soft-light;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hi) 30%,transparent),0 12px 26px -8px color-mix(in srgb,var(--hb) 55%,transparent)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .him::before{background:color-mix(in srgb,var(--hb) 62%,#000 38%);opacity:.72}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .hsp svg{stroke:var(--sec)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) #w-geb.hmi .pt [aria-pressed=true] i{color:var(--sec)!important}
+/* Wetter: Sonne/Mond in Akzentfarbe, Wolke in den hellen Designtönen, Niederschlag gedämpft statt knallblau */
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi{filter:drop-shadow(0 5px 9px color-mix(in srgb,var(--hb) 34%,transparent))}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi defs linearGradient:nth-of-type(1) stop:first-child{stop-color:var(--hz)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi defs linearGradient:nth-of-type(1) stop:last-child{stop-color:var(--ac)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi defs linearGradient:nth-of-type(2) stop:first-child{stop-color:var(--hi)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi defs linearGradient:nth-of-type(2) stop:last-child{stop-color:var(--hz)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi defs linearGradient:nth-of-type(3) stop:first-child{stop-color:var(--hi)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi defs linearGradient:nth-of-type(3) stop:last-child{stop-color:var(--hm)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi .wso path{stroke:var(--hz)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi .wst{fill:var(--hz)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi .wtr{stroke:color-mix(in srgb,var(--hm) 78%,var(--hi))}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi .wfl{fill:var(--hi)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxi .wne{stroke:var(--hm)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wxb{--wc:color-mix(in srgb,var(--hm) 72%,var(--hi))}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wz i{background:var(--hz)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .ws i{background:radial-gradient(closest-side,color-mix(in srgb,var(--hz) 42%,transparent),transparent)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wf i{background:color-mix(in srgb,var(--hm) 72%,var(--hi))}
+/* Fällige Kachel (z. B. Supplements): Schatten in Akzentfarbe statt festem Violett */
+.due{box-shadow:0 0 0 2.5px var(--ac),0 14px 40px color-mix(in srgb,var(--ac) 26%,transparent)}
 </style>
 <script>{const e=document.documentElement.dataset;e.c='3';e.f='E';try{const l=JSON.parse(localStorage.getItem('project-you-look'));if(l){if(/^[1-9]$/.test(l.c)){e.c=l.c;if(/^[A-O]$/.test(l.f))e.f=l.f==='J'?'E':l.f}if(/^(auto|hell|dunkel)$/.test(l.m))e.m=l.m;if(l.g>=80&&l.g<=150){e.g=l.g;if(l.g>=120)e.gr='1';const s=document.documentElement.style;s.setProperty('--z',l.g/100);s.setProperty('--zz',1+(l.g/100-1)*.62)}}}catch(x){}}</script>
 </head>
