@@ -5,11 +5,11 @@ for(const q of[mq,hy,mb,m3])q.addEventListener('change',()=>{if(OM)A.ord();else 
 const isT=()=>tab==='ziel'&&pid&&S.items.get(pid),btn=(c,a,l,x='')=>`<button class="${c}" data-a="${a}"${x}>${l}</button>`,uhrz=()=>{const n=new Date();return p2(n.getHours())+':'+p2(n.getMinutes())};
 
 /* Reihenfolge der Kacheln auf „Heute“, je Gerätegröße eine eigene: „|“ trennt die Spalten, hinter „~“ stehen die ausgeblendeten */
-const KN={mood:'Stimmung',now:'Jetzt',was:'Wasser',proj:'Großes Projekt',tab:'Nicht vergessen',task:'Aufgaben',geb:'Gebete',rout:'Routinen',jrn:'Journal'},
- KE={mood:'🙂',now:'⏱️',was:'💧',proj:'🎓',tab:'💊',task:'✅',geb:'🕌',rout:'🔁',jrn:'📓'},
+const KN={mood:'Stimmung',now:'Jetzt',was:'Wasser',sch:'Schlaf',proj:'Großes Projekt',tab:'Nicht vergessen',task:'Aufgaben',geb:'Gebete',rout:'Routinen',jrn:'Journal'},
+ KE={mood:'🙂',now:'⏱️',was:'💧',sch:'😴',proj:'🎓',tab:'💊',task:'✅',geb:'🕌',rout:'🔁',jrn:'📓'},
  /* Eigene Überschriften und Emojis stehen im Eintrag „namen“ und gelten auf allen Geräten. „Routinen“ und „Journal“ heißen dann überall so, Gebete und das große Projekt behalten ihren einen Namen im Plan und in der Liste */
  NA=k=>(S.items.get('namen')||{})[k+'_n']||'',NE=k=>(S.items.get('namen')||{})[k+'_e']||'',nam=k=>NA(k)||KN[k],nemo=k=>NE(k)||KE[k],
- KV={h:'mood,now,was,geb,tab,task,proj,rout,jrn',t:'mood,now,was,proj,tab,rout|task,geb,jrn',m:'mood,now,was,proj|task,tab,jrn|geb,rout'},
+ KV={h:'mood,now,was,sch,geb,tab,task,proj,rout,jrn',t:'mood,now,was,proj,tab,rout|task,geb,sch,jrn',m:'mood,now,was,proj|task,tab,jrn|geb,sch,rout'},
  gk=()=>hy.matches?'h':mq.matches?'t':'m',/* Verschieben geht überall außer im Wochenplan. ORT: wo die Kacheln einer Seite liegen, BX: Rahmen, SP: Spalten, LA: Ausgeblendetes, kK: Name einer Kachel */
  aufH=()=>tab==='heute',ORT=()=>({ziel:'zp',listen:'l-kol'})[tab]||(mt==='rout'?'habs':'rec'),kannOM=()=>['heute','ziel','listen'].includes(tab)||tab==='mehr'&&(mt==='rout'||mt==='rueck'),BX=()=>aufH()?$('dash'):$(ORT()).querySelector('.zg'),
  SP=()=>aufH()?['A','B','C'].map(k=>document.querySelector('.col'+k)):[...BX().children],SZ=()=>aufH()?({h:1,t:2,m:3})[gk()]:SP().length,
@@ -23,7 +23,8 @@ const KN={mood:'Stimmung',now:'Jetzt',was:'Wasser',proj:'Großes Projekt',tab:'N
 let OM=false,omF='',Z=null,bea=false,zNeu=false;
 function ordnung(){const k=gk(),n=SZ(),e=(S.items.get('kacheln')||{})[k],[a,w='']=String(e||KV[k]).split('~'),da=new Set,li=s=>s.split(',').filter(x=>KN[x]&&!da.has(x)&&da.add(x)),c=a.split('|').map(li),aus=li(w);
  while(c.length<n)c.push([]);if(c.length>n)c.splice(n-1,9,c.slice(n-1).flat());
- for(const x of KV[k].split(/[,|]/))if(!da.has(x))c[n-1].push(x);return{c,aus,e:!!e}}
+ /* Eine neue Kachel kommt in einer selbst gewählten Ordnung hinter die, hinter der sie von Haus aus steht */
+ KV[k].split(/[,|]/).forEach((x,i,l)=>{if(da.has(x))return;da.add(x);const v=l.slice(0,i).reverse().map(y=>c.find(q=>q.includes(y))&&y).find(Boolean),q=v&&c.find(q=>q.includes(v));q?q.splice(q.indexOf(v)+1,0,x):c[n-1].push(x)});return{c,aus,e:!!e}}
 /* Spalten aus [Name, Kachel, Titel] in der gespeicherten Reihenfolge. Vor „^“ steht die breite Reihe ganz oben, von Haus aus nur die Überschrift eines Bereichs. Neues kommt dorthin, wo es von Haus aus steht */
 function gelegt(sp,mehr=''){const e=(S.items.get('kacheln')||{})[kF()],m=new Map(sp.flat().map(x=>[x[0],x])),da=new Set,li=s=>s.split(',').filter(k=>m.has(k)&&!da.has(k)&&da.add(k)).map(k=>m.get(k)),b0=x=>x[0]==='top',z0=sp.flat().filter(b0),n=sp.length;let zo=z0,c=sp.map(q=>q.filter(x=>!b0(x))),aus=[];const c0=c;
  if(e){const[a,w='']=String(e).split('~'),i=a.indexOf('^');aus=li(w);zo=i<0?z0.filter(x=>!da.has(x[0])&&da.add(x[0])):li(a.slice(0,i));c=a.slice(i+1).split('|').map(li);while(c.length<n)c.push([]);if(c.length>n)c.splice(n-1,9,c.slice(n-1).flat());c0.forEach((q,i)=>q.forEach(x=>{if(!da.has(x[0]))c[i].push(x)}));z0.forEach(x=>{if(!da.has(x[0]))zo.unshift(x)})}
@@ -165,7 +166,7 @@ function dHeute(){
  $('p-heute').dataset.tag=$('d-w').dataset.tag=v;paint($('strip'),leiste(v,'vd'));
  const nw=dNow();$('hl').textContent=nw[0];$('hb').textContent=nw[1];paint($('now'),nw[2]);paint($('hs'),nw[3]);paint($('nst'),nw[4]);
  /* Stimmung */
- groesse();const mo5=mv(D);$('w-mood').hidden=zk;const sn=mN();hd('w-mood','',jz?'Wie geht es dir heute?':'Wie ging es dir?','<button data-a="moo" aria-label="Emojis und Wörter ändern">Ändern</button>',{r:1});$('mood').classList.toggle('set',!!mo5);$('kfrag').hidden=!(jz&&mo5&&mo5<3&&!kl);paint($('mood'),mE().map((m,i)=>`<button data-a="md" data-n="${i+1}" aria-pressed="${mo5===i+1}" aria-label="Stimmung: ${esc(sn[i])}"><em aria-hidden="true">${esc(m)}</em><small>${esc(sn[i])}</small></button>`).join(''));
+ groesse();const mo5=mv(D);$('w-mood').hidden=zk;const sn=mN();hd('w-mood','',jz?'Wie geht es dir heute?':'Wie ging es dir?','<button data-a="moo" aria-label="Emojis und Wörter ändern">Ändern</button>',{r:1});$('mood').classList.toggle('set',!!mo5);$('kfrag').hidden=!(jz&&mo5&&mo5<3&&!kl);glasZ(jz&&mo5&&mo5<3);paint($('mood'),mE().map((m,i)=>`<button data-a="md" data-n="${i+1}" aria-pressed="${mo5===i+1}" aria-label="Stimmung: ${esc(sn[i])}"><em aria-hidden="true">${esc(m)}</em><small>${esc(sn[i])}</small></button>`).join(''));
  /* Tabletten und anderes Angepinntes mit Uhrzeit. Ist es so weit, leuchtet die Kachel */
  const pin=pins(v),pd1=pin.filter(b=>p[b.id]).length,z1=pin.length&&pin.every(b=>b.start===pin[0].start)?pin[0].start:'',due=jz&&pin.some(b=>!p[b.id]&&b.start&&b.start<=hm);$('w-tab').hidden=!pin.length;$('w-tab').classList.toggle('due',due);
  hd('w-tab',pin.length&&pin.every(b=>emo(b)==='💊')?'💊':'🔔',z1&&hy.matches?esc(z1)+' Uhr':'Nicht vergessen',pd1+' von '+pin.length,{d:pd1,n:pin.length});
@@ -185,6 +186,7 @@ function dHeute(){
  paint($('geb'),(hv?himmel(gz,gB,(D.s||{})[gB.id]||{},ng,jz?mins(hm):null):`<ul class="fl">${gb.map(b=>{const st=(D.s||{})[b.id]||{};return b.steps.map((t,i)=>{const k=gn(t);return fz(`<div class="fz">${ck('pstep',b.id,st[i],t,` data-n="${i}"`)}<span class="tx" style="min-height:0">${esc(t)}</span>${gz&&k!==undefined?`<b>${uhr(gz[k])}</b>`:''}</div>`,(st[i]?' done':'')+(ng&&!ng.mo&&k===ng.i?' nxt':''))}).join('')}).join('')}</ul>`)+(hasG?`${gz&&fastet(v)?`<p class="fas"><span aria-hidden="true">🌙</span> ${jz?mins(hm)<gz[0]?`Heute fastest du ab Fajr um ${uhr(gz[0])}.`:mins(hm)<gz[3]?`Du fastest bis Maghrib um ${uhr(gz[3])}, noch ${dauer(gz[3]-mins(hm)).slice(3)}.`:`Seit ${uhr(gz[3])} ist Fastenbrechen.`:`Fasten von ${uhr(gz[0])} bis ${uhr(gz[3])}`}</p>`:''}<button class="ort" data-a="ort"><span>${gz&&hijT(v)?`<b>${hijT(v)}</b>`:''}${gz?esc(go.ort)+', nach UOIF':'Gebetszeiten einschalten'}</span><u>${gz?'Stadt ändern':'Stadt wählen'}</u></button>`:''));
  /* Wasser */
  const wh=all('habit').find(h=>h.auto==='water'),w=ml(D),N=wh?wh.ml||2000:2000,wq=Math.min(1,w/N);$('w-was').hidden=!wh||zk;hd('w-was','💧','Wasser');$('wf').style.height=(wq*100).toFixed(1)+'%';paint($('k-was'),`<b class="v">${li(w)} L</b><p class="s">${w>=N?'geschafft':'von '+li(N)+' L'}</p><div class="pl">${[100,250,500].map(k=>`<button data-a="wup" data-n="${k}" aria-label="${k} Milliliter dazu">+${k}</button>`).join('')}</div>`);$('wv').style.transform='translateY('+(118-94*wq).toFixed(1)+'px)';$('wn').textContent=`${li(w)} von ${li(N)} L`;
+ schlafZ(v,D,jz,zk);
  /* Routinen */
  const H=habO().filter(x=>x.auto!=='water'),hd1=H.filter(x=>hOn(x,v)).length;$('w-rout').hidden=kl||zk;hd('w-rout','🔁',hy.matches&&H.length?hd1+' von '+H.length:'Routinen',H.length?hd1+' von '+H.length:'',{d:hd1,n:H.length,g:'Routinen'});
  paint($('k-rout'),H.length?`<div class="ebs">${H.slice(0,6).map(x=>`<button class="eb" data-a="${hAct(x)}" data-id="${esc(x.id)}" data-day="${v}" aria-pressed="${hOn(x,v)}" aria-label="${esc(x.text)}"><span>${esc(emo(x))}</span></button>`).join('')}</div>`:'<p class="s" style="margin-top:8px">Noch keine angelegt</p>');
