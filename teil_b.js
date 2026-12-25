@@ -1,7 +1,7 @@
-function wheel(){const G=AR(),X=240,Y=155,R=108,n=G.length,xy=(i,r)=>{const a=i*2*Math.PI/n;return[+(X+r*Math.sin(a)).toFixed(1),+(Y-r*Math.cos(a)).toFixed(1)]};$('w-rad').hidden=!n;
+function wheel(){const G=AR(),X=200,Y=172,R=122,n=G.length,xy=(i,r)=>{const a=i*2*Math.PI/n;return[+(X+r*Math.sin(a)).toFixed(1),+(Y-r*Math.cos(a)).toFixed(1)]};$('w-rad').hidden=!n;
  const lb=(t,x,y)=>{const w=t.split(' '),m=Math.abs(x-X)<12;if(m||t.length<13||w.length<2)return`<text x="${x}" y="${y+5}" text-anchor="${m?'middle':x>X?'start':'end'}">${esc(t)}</text>`;const h=Math.ceil(w.length/2);return`<text x="${x}" y="${y-4}" text-anchor="${x>X?'start':'end'}">${esc(w.slice(0,h).join(' '))}<tspan x="${x}" dy="19">${esc(w.slice(h).join(' '))}</tspan></text>`};
  const wd=(i,r)=>{if(n<2)return`<circle cx="${X}" cy="${Y}" r="${r}"`;const g=.035,p=a=>`${(X+r*Math.sin(a)).toFixed(1)} ${(Y-r*Math.cos(a)).toFixed(1)}`,m=i*2*Math.PI/n,h=Math.PI/n-g;return`<path d="M${X} ${Y}L${p(m-h)}A${r} ${r} 0 0 1 ${p(m+h)}Z"`};
- paint($('wheel'),G.map((o,i)=>{const q=+o.v||0,[x,y]=xy(i,R+20);return`<g data-a="togoal" data-id="${esc(o.id)}" role="button" tabindex="0" aria-label="${esc(o.text)}, ${q?q+' von 10':'noch nicht bewertet'}">${wd(i,R)} fill="var(--tr)"/>${q?`${wd(i,(R*q/10).toFixed(1))} fill="${hue(o)}"/>`:''}${lb(o.text,x,y)}</g>`}).join(''));
+ paint($('wheel'),G.map((o,i)=>{const q=+o.v||0,[x,y]=xy(i,R+15),[ex,ey]=xy(i,R*.68);return`<g data-a="togoal" data-id="${esc(o.id)}" role="button" tabindex="0" aria-label="${esc(o.text)}, ${q?q+' von 10':'noch nicht bewertet'}">${wd(i,R)} fill="var(--tr)"/>${q?`${wd(i,(R*q/10).toFixed(1))} fill="${hue(o)}"/>`:''}<text class="we1" x="${ex}" y="${ey+8}" text-anchor="middle" aria-hidden="true">${esc(emo(o))}</text>${lb(o.text,x,y)}</g>`}).join(''));
  if(rg)return;const fo=(document.activeElement||{}).id||'';paint($('wl'),G.map(o=>`<div class="ar"><b>${nm(o)}</b>${rate(o,'ar-')}</div>`).join(''));
  if(fo.startsWith('ar-')&&$(fo))$(fo).focus({preventScroll:true})}
 function stats(a,b){const ds=[...S.days].filter(([d])=>isD(d)&&d>=a&&d<=b),e=ds.filter(([,v])=>mv(v));
@@ -102,9 +102,9 @@ const A={tab(b){if(b.dataset.t==='mehr'){mt='tag';wHeute()}go(b.dataset.t)},acc(
  /* Sind alle Unterpunkte einer Aufgabe da, ist sie erledigt */
  step(b){const g=hole(b.dataset.id);if(!g)return;const n=+b.dataset.n,st=g.steps.map((s,i)=>i===n?{...s,d:s.d?null:today()}:s),al=g.type==='task'&&!g.done&&st[n].d&&st.every(s=>s.d);upd(g.id,{steps:st,...(al?{done:true,doneAt:today()}:{})});if(al){oT=null;draw();toast('Erledigt.',()=>upd(g.id,{steps:g.steps,done:false,doneAt:null}))}},
  /* Kacheln anordnen */
- ord(b){if($('d-look').open)$('d-look').close();if(!OM){if(b)scrollTo(0,0);if(tab!=='heute'||vd)go('heute');OM=true;document.addEventListener('touchmove',zBlock,{passive:false})}else{OM=false;place.s='';document.removeEventListener('touchmove',zBlock)}draw()},
- kweg(b){const k=b.dataset.k;zFlip(()=>$('lager').append($('w-'+k)));kSichern();draw()},kher(b){const k=b.dataset.k,i=Math.max(0,KV[gk()].split('|').findIndex(a=>a.split(',').includes(k)));zFlip(()=>SP()[i].append($('w-'+k)));kSichern();draw();$('w-'+k).scrollIntoView({block:'center',behavior:ruhe()?'auto':'smooth'})},
- kreset(){if(S.items.has('kacheln'))upd('kacheln',{[gk()]:null});OM=false;place.s='';place();OM=true;draw();toast('Alles steht wieder wie am Anfang.')},omf(){OM?A.ord():A.bea()},
+ ord(b){if($('d-look').open)$('d-look').close();if(!OM){if(b)scrollTo(0,0);if((b&&b.dataset.w==='heute')||!['heute','ziel','ziele'].includes(tab)||(tab==='heute'&&vd))go('heute');bea=false;omF='';OM=true;document.addEventListener('touchmove',zBlock,{passive:false})}else{OM=false;omF='';place.s='';document.removeEventListener('touchmove',zBlock)}draw()},
+ kweg(b){const e=kEl(b.dataset.k);if(e)zFlip(()=>LA().append(e));kSichern();draw()},kher(b){const k=b.dataset.k,e=kEl(k),i=aufH()?Math.max(0,KV[gk()].split('|').findIndex(a=>a.split(',').includes(k))):SP().length-1;if(!e)return;zFlip(()=>SP()[i].append(e));kSichern();draw();e.scrollIntoView({block:'center',behavior:ruhe()?'auto':'smooth'})},
+ kreset(){if(S.items.has('kacheln'))upd('kacheln',{[kF()]:null});OM=false;place.s='';omF='';if(aufH())place();OM=true;draw();toast('Alles steht wieder wie am Anfang.')},omf(){OM?A.ord():A.bea()},
  /* Abhaken direkt auf einer Bereichs-Kachel */
  lhak(b){A.tick(b)},
  /* Lebensbereiche ändern */
