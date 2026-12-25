@@ -39,5 +39,5 @@ Wer ein Fenster wegwischt oder daneben tippt, speichert Änderungen (`wegD`). �
 ## Schlaf, Glas, Kalender (25.12.2026)
 - Schlaf: Feld `sl` im Tages-Eintrag (Stunden, halbe Schritte). Kachel `sch` auf „Heute“ (`schlafZ`), Verlauf im Überblick (`schlafU`), beides in `klug.js`.
 - Glas mit guten Ideen: Eintrag `glas` ({type:'set', a:[…]}), erscheint nur bei „mies“ oder „naja“ (`glasZ`).
-- Kalender-Knopf im Aufgabenfenster, nur in der eigenen App und nur mit Datum. Am iPhone/iPad öffnet sich Safari mit `#termin=…` (Block oben in `eigen.js`), sonst wird eine Datei geladen.
+- Kalender-Knopf im Aufgabenfenster, nur in der eigenen App und nur mit Datum. Am iPhone/iPad öffnet sich Safari mit `#termin=…` (Block oben in `eigen.js`), sonst wird eine Datei geladen. Dort öffnet der Knopf den Termin als `blob:`-Adresse ohne `download`, weil Safari `data:`-Adressen sperrt. Nimmt sie den Weg über die Datei, merkt sich Safari das (`project-you-kal`) und der große Knopf lädt ab dann die Datei.
 - Neue Kacheln fügt `ordnung()` in eigene Anordnungen hinter ihrem üblichen Vorgänger ein.
