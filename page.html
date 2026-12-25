@@ -15,7 +15,7 @@
 </head>
 <body>
 <aside id="side" aria-label="Menü"></aside>
-<header><div class="hz" id="hz" hidden><button class="bk" id="bk" data-a="tab" data-t="ziele">Leben</button><button class="soft" id="beab" data-a="bea"></button></div><div class="hd" id="hd"><div><p class="mut" id="dat"></p><h1 id="ttl"></h1></div><div class="hr2"><button class="fru" id="wet" data-a="wet" hidden></button><button class="fru" id="zuh" data-a="vd" hidden></button><div id="wol" hidden><button class="soft ar1" data-a="wo" data-n="-1" aria-label="Woche zurück"></button><button class="soft ar2" data-a="wo" data-n="1" aria-label="Woche vor"></button></div><button class="rb" data-a="look" id="gear" aria-label="Einstellungen"></button></div></div></header>
+<header><div class="hz" id="hz" hidden><button class="bk" id="bk" data-a="mt" data-k="rueck">Überblick</button><button class="soft" id="beab" data-a="bea"></button></div><div class="hd" id="hd"><div><p class="mut" id="dat"></p><h1 id="ttl"></h1></div><div class="hr2"><button class="fru" id="wet" data-a="wet" hidden></button><button class="fru" id="zuh" data-a="vd" hidden></button><div id="wol" hidden><button class="soft ar1" data-a="wo" data-n="-1" aria-label="Woche zurück"></button><button class="soft ar2" data-a="wo" data-n="1" aria-label="Woche vor"></button></div><button class="rb" data-a="look" id="gear" aria-label="Einstellungen"></button></div></div></header>
 <main>
 <p id="msg" role="status">Deine Daten werden geladen …</p>
 <!--LEER--><section id="p-heute"><div class="tagl"><button class="ar1" data-a="vt" data-n="-1" aria-label="Einen Tag zurück"></button><div class="wk" id="strip"></div><button class="ar2" data-a="vt" data-n="1" aria-label="Einen Tag vor"></button></div>
@@ -38,12 +38,11 @@
 
 <section id="p-ziel" hidden><div id="zp"></div></section>
 
-<section id="p-ziele" hidden><div id="goals"></div><form class="add" data-f="goal"><button type="button" class="eb2" id="ne-goal" data-a="nemo" data-k="goal" aria-label="Emoji für den neuen Bereich"></button><input id="in-gl" data-d maxlength="30" placeholder="Neuer Bereich, ein Wort" aria-label="Neuer Lebensbereich" autocomplete="off"><button class="plus" aria-label="Hinzufügen"></button></form></section>
-
 <section id="p-mehr" hidden><div class="seg" id="mseg"></div>
 <div id="m-plan"><div class="tagl" id="wtl"><button class="ar1" data-a="wv" data-n="-1" aria-label="Einen Tag zurück"></button><div class="wk" id="wpd"></div><button class="ar2" data-a="wv" data-n="1" aria-label="Einen Tag vor"></button></div><div id="wp"></div><div id="wpw" hidden></div><button class="soft" data-a="nblk">Neuer Eintrag</button></div>
 <div id="m-rout"><div class="row sp nw kpf"><h2 id="wkt"></h2><div class="row nw"><button class="soft ar1" data-a="wk" data-n="-1" aria-label="Woche zurück"></button><button class="soft ar2" data-a="wk" data-n="1" aria-label="Woche vor" id="wkn"></button></div></div><div id="habs"></div></div>
 <div id="m-rueck"><div class="w" id="w-rad"><div class="wh"></div><div class="rdz"><svg id="wheel" viewBox="0 -14 440 284" role="group" aria-label="Lebensrad: so zufrieden bist du mit jedem Bereich"></svg><details class="rt" id="rt"><summary>Wie zufrieden bist du gerade?</summary><div id="wl"></div></details></div></div>
+<div id="ubr"></div>
 <div class="uzk kpf"><div class="seg" id="uzs" role="group" aria-label="Zeitraum"></div><div class="row nw"><button class="soft ar1" data-a="mo" data-n="-1" aria-label="Zurück"></button><h2 id="mt" aria-live="polite"></h2><button class="soft ar2" data-a="mo" data-n="1" aria-label="Weiter" id="mon"></button></div></div><div id="rec"></div><div class="stk w" id="wbr" style="margin-top:16px;max-width:640px"><h3>Wochenbrief</h3><p class="mut" id="lh"></p><div id="letter"></div><button class="go" data-a="letter" id="lb" style="justify-self:start">Brief schreiben</button></div></div></section>
 </main>
 <nav id="nav" aria-label="Bereiche"></nav>
