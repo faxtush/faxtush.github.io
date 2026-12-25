@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Project You</title>
 <meta name="description" content="Persönlicher Tagesplaner">
-<meta name="robots" content="noindex"><meta name="fassung" content="8dd9ab8408">
+<meta name="robots" content="noindex"><meta name="fassung" content="228acdb203">
 <meta name="theme-color" content="#e9eefc" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#05060f" media="(prefers-color-scheme:dark)">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Project You"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png">
@@ -470,6 +470,38 @@ html,body{overscroll-behavior-x:none}dialog{overscroll-behavior:contain}
 :root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wz i{background:#FFD66B}
 :root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .ws i{background:radial-gradient(closest-side,rgb(255 190 70/.42),transparent)}
 :root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .wf i{background:color-mix(in srgb,#9fb6ea 75%,var(--hi))}
+
+/* Sanftere Akzentfarben: gleiche Stellen wie bisher, aber als ruhiger Ton statt
+   voller Sättigung. --pls = weiche Füllung (38 % Akzent in Kartenfarbe),
+   --plm = mittlere Stufe (68 %) für kleine aktive Zeichen wie Ring/Linie/Punkte.
+   Schrift darauf ist --ink (dunkel in hellen, hell in dunklen Designs).
+   Bei Fließend/Glas ist --pl ein Verlauf, dort trägt --ac die Mischung. */
+:root{--pls:color-mix(in srgb,var(--ac) 34%,var(--k));--plm:color-mix(in srgb,var(--ac) 62%,var(--k))}
+:root:is([data-c="2"],[data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]){--pls:color-mix(in srgb,var(--pl) 38%,var(--k));--plm:color-mix(in srgb,var(--pl) 68%,var(--k))}
+/* Weiche Füllungen */
+.mood [aria-pressed=true]{background:var(--pls)}
+.mood [aria-pressed=true] small{color:var(--ink)}
+#w-now #hl{background:var(--pls);color:var(--ink)}
+#w-pom .pomb .go{background:var(--pls);color:var(--ink)}
+#w-was .pl button:nth-child(2){background:var(--pls);color:var(--ink)}
+#w-sch .pl button:last-child,:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) #w-sch .pl button:last-child{background:var(--pls);color:var(--ink)}
+.pt [aria-pressed=true] i{background:var(--pls);color:var(--ink)}
+:root:is([data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) #w-geb.hmi .pt [aria-pressed=true] i{background:var(--pls);color:var(--ink)!important}
+[aria-pressed=true]>i{background:var(--pls);color:var(--ink)!important}
+.eb[aria-pressed=true]{background:var(--pls)}
+/* Mittlere Stufe für kleine aktive Zeichen */
+:root:is([data-c="2"],[data-c="4"],[data-c="5"],[data-c="6"],[data-c="7"],[data-c="8"],[data-c="9"]) .pomr .prg{stroke:var(--plm)}
+#w-pom:not(.pause) .pomd i.on{background:var(--plm);border-color:var(--plm)}
+.pomc[aria-pressed=true]{border-color:var(--plm);box-shadow:inset 0 0 0 1px var(--plm)}
+.bar i{background:var(--plm)}
+.dots .on{background:var(--plm)}
+#w-jrn textarea:focus{outline:2px solid var(--plm)}
+#nav button[aria-current=page]{box-shadow:inset 0 -3px 0 var(--plm)}
+.seg button[aria-pressed=true]{box-shadow:inset 0 -3px 0 var(--plm)}
+.wk .td{box-shadow:inset 0 -3px 0 var(--plm)}
+/* Großer Plus-Knopf ebenfalls ruhiger (mittlere Stufe) */
+.plus{background:var(--plm)}
+.plus::before,.plus::after{background:var(--ink)}
 </style>
 <script>{const e=document.documentElement.dataset;e.c='3';e.f='E';try{const l=JSON.parse(localStorage.getItem('project-you-look'));if(l){if(/^[1-9]$/.test(l.c)){e.c=l.c;if(/^[A-O]$/.test(l.f))e.f=l.f==='J'?'E':l.f}if(/^(auto|hell|dunkel)$/.test(l.m))e.m=l.m;if(l.g>=80&&l.g<=150){e.g=l.g;if(l.g>=120)e.gr='1';const s=document.documentElement.style;s.setProperty('--z',l.g/100);s.setProperty('--zz',1+(l.g/100-1)*.62)}}}catch(x){}}</script>
 </head>
