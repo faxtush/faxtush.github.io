@@ -142,9 +142,9 @@ function dHeute(){
  const big=AR().find(g=>(g.phases||[]).length);$('w-proj').hidden=!big||kl||!jz;if(big){const f=(big.phases||[])[phNow(big)],[gd,gN]=gp(big),last=zielP(big),left=Math.round((pd(last.to)-pd(T))/864e5);
   hd('w-proj',esc(emo(big)),esc(big.sub||'')||esc(big.text),'',{a:` data-a="togoal" data-id="${esc(big.id)}"`});paint($('k-proj'),`<b class="v">${left>=0?left+(left===1?' Tag':' Tage'):Math.round(gd/gN*100)+' %'}</b><p class="s">${f?(f.from<=T?'':'ab '+esc(sh(f.from))+': ')+esc(f.t):''}</p><div class="bar" role="img" aria-label="${gd} von ${gN} geschafft"><i style="width:${gd/Math.max(1,gN)*100}%"></i></div>`)}
  /* Journal */
- hd('w-jrn','📓','Journal',D.q1||D.q2||D.note?'geschrieben':'',{r:1});$('w-jrn').hidden=zk;paint($('k-jrn'),`<p style="margin-top:7px;font-weight:600">${esc(frag(v)[D.q1&&!D.q2&&frag(v)[1]?1:0])}</p>`);
+ hd('w-jrn','📓','Journal',D.q1||D.q2||D.note?'geschrieben':'',{r:1});$('w-jrn').hidden=zk;paint($('k-jrn'),`<p style="margin-top:7px;font-weight:600">${esc(frag(v)[0])}</p>`);
  place(due);paare();drawJ()}
-function drawJ(f){const D=day(V()),[a,b]=frag(V());$('jq').textContent=a;$('jq2').textContent=b;$('jq2').hidden=$('j-q2').hidden=!b&&!D.q2;for(const k of['q1','q2','note']){const e=$('j-'+k);if(f||(e!==document.activeElement&&!jt))if(e.value!==(D[k]||''))e.value=D[k]||''}}
+function drawJ(f){const D=day(V()),[a,b]=frag(V());$('jq').textContent=a;$('jq2').textContent=b;$('jq2').hidden=$('j-q2').hidden=!D.q2&&document.activeElement!==$('j-q2');for(const k of['q1','q2','note']){const e=$('j-'+k);if(f||(e!==document.activeElement&&!jt))if(e.value!==(D[k]||''))e.value=D[k]||''}}
 
 /* Kacheln verschieben. Die Kachel schwebt am Finger, ein Platzhalter zeigt, wo sie landet */
 const lay=k=>{const b=BX().getBoundingClientRect();return{l:b.left+k.offsetLeft,t:b.top+k.offsetTop,w:k.offsetWidth,h:k.offsetHeight}};

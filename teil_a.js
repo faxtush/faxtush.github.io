@@ -25,9 +25,12 @@ function listen(){const a=LD(),gz=all('goal'),n=[...new Set([...a.map(x=>x.n),..
 const chips=(act,sel)=>`<span class="chs" role="group" aria-label="Liste">${[...listen()].filter(([l])=>!kreisL(l)).map(([l,e])=>`<button type="button" class="chp" data-a="${act}" data-l="${esc(l)}" aria-pressed="${l===sel}"><em aria-hidden="true">${e}</em>${esc(l||'Sonstiges')}</button>`).join('')}<button type="button" class="chp plu" data-a="lneu" data-von="${act}">Neue Liste</button></span>`;
 const MN=['mies','naja','okay','gut','super'],ME=['😢','🙁','😐','🙂','😄'],/* Eigene Emojis und Wörter für die Stimmung stehen im Eintrag „stimmung“ */mE=()=>{const o=(S.items.get('stimmung')||{}).e||[];return ME.map((x,i)=>o[i]||x)},mN=()=>{const o=(S.items.get('stimmung')||{}).n||[];return MN.map((x,i)=>o[i]||x)},WD=['Mo','Di','Mi','Do','Fr','Sa','So'];
 let rg=false;
-/* Journal: jeder Wochentag hat zwei eigene Fragen, sie kommen jede Woche wieder. Eigene stehen im Eintrag „fragen“ */
+/* Journal: eine Frage am Tag, reihum. Mit den 14 Vorschlägen dauert eine Runde zwei Wochen und jede Frage bleibt auf ihrem Wochentag. Eigene stehen im Eintrag „fragen“ (l), ausgesucht wird mit q am Tag */
 const FRA=[['Was ist dir diese Woche wichtig?','Worauf freust du dich?'],['Was hat dir heute gutgetan?','Was hat dich zum Lachen gebracht?'],['Was hat dich heute Kraft gekostet?','Was darf morgen leichter sein?'],['Worauf bist du heute stolz?','Was hast du heute gelernt?'],['Wofür bist du heute dankbar?','Was hat deinem Glauben heute gutgetan?'],['Was hast du heute nur für dich gemacht?','Wer hat dir heute gutgetan?'],['Was war diese Woche schön?','Was nimmst du in die neue Woche mit?']],
- frT=i=>{const o=((S.items.get('fragen')||{}).a||{})[i];return Array.isArray(o)&&o.length?o:FRA[i]},frag=d=>{const D=day(d),[a,b]=frT((pd(d).getDay()+6)%7);return[D.q||a,D.qb||b||'']};
+ FP=()=>{const o=S.items.get('fragen')||{};return Array.isArray(o.l)&&o.l.length?o.l:[...new Set([0,1].flatMap(k=>FRA.map((f,i)=>{const x=(o.a||{})[i];return Array.isArray(x)&&x.length?x[k]:f[k]})).filter(Boolean))]},
+ /* Was in den letzten sechs Tagen schon dran war, kommt nicht gleich noch einmal */
+ frA=d=>{const l=FP(),n=l.length,i=Math.round((pd(d)-pd('2024-01-01'))/864e5),x=k=>l[((i+k)%n+n)%n],war=new Set([1,2,3,4,5,6].map(k=>day(ymd(add(pd(d),-k))).q));return x([0,7,...l.keys()].find(k=>!war.has(x(k)))||0)},
+ frag=d=>{const D=day(d);return[D.q||frA(d),D.qb||'']};
 /* Emojis nur, wenn man selbst eins davor schreibt */
 const EM=/^((?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u200D\p{Extended_Pictographic}|\p{Emoji_Modifier}|\p{Regional_Indicator})*)\s*/u;
 const EIGEN=!!(window.claude&&claude.eigen);
@@ -49,7 +52,10 @@ const gL=g=>g.sub||(g.lists||[])[0]||g.text,gLs=g=>[...new Set([gL(g),...(g.list
 /* Änderungen an so einem Punkt landen beim Bereich */
 function updP(id,p){zAend(id,(o,k)=>{if(!o[k])return;const s={...o[k]};for(const f of['date','zeit','urgent','note','steps','emo'])if(f in p){if(!p[f]||(Array.isArray(p[f])&&!p[f].length))delete s[f];else s[f]=p[f]}if('text'in p)s.t=p.text;if('done'in p)s.d=p.done?p.doneAt||today():null;o[k]=s})}
 /* Speichern */
-function toast(t,u){$('tt').textContent=t;$('tu').hidden=!u;$('tu').onclick=()=>{$('toast').hidden=true;u&&u()};$('toast').hidden=false;if($('toast').showPopover){try{$('toast').hidePopover()}catch{}try{$('toast').showPopover()}catch{}}clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').hidden=true,u?7000:4000)}
+/* Der Hinweis unten muss im offenen Fenster liegen, sonst ist „Rückgängig“ dort nicht antippbar */
+function heim(){const t=$('toast'),f=document.activeElement&&document.activeElement.closest('dialog[open]'),z=f||[...document.querySelectorAll('dialog[open]')].pop()||document.body;if(t.parentNode!==z){try{t.hidePopover()}catch{}z.append(t)}if(t.hidden||!t.showPopover)return;try{t.hidePopover()}catch{}try{t.showPopover()}catch{}}
+document.addEventListener('close',()=>{if(!$('toast').hidden)heim()},true);
+function toast(t,u){$('tt').textContent=t;$('tu').hidden=!u;$('tu').onclick=()=>{$('toast').hidden=true;u&&u()};$('toast').hidden=false;heim();clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').hidden=true,u?7000:4000)}
 function push(c,id,fn){if(!col)return;const k=c+id;pend[k]=(pend[k]||0)+1;const run=()=>fn(col[c].doc(id));
  que[k]=(que[k]||Promise.resolve()).then(()=>run().catch(e=>e&&e.code==='unavailable'?new Promise(r=>setTimeout(r,900+Math.random()*600)).then(run):Promise.reject(e))).then(()=>{},e=>toast(e&&e.code==='quota_exceeded'?'Der Speicher ist voll. Lösch bitte Altes.':'Das wurde nicht gespeichert. Versuch es noch mal.')).then(()=>{if(!--pend[k])setTimeout(()=>{if(!pend[k]&&raw[c]){merge(c);draw()}},60)})}
 function put(d,id='i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)){d={at:Date.now(),...d};S.items.set(id,{...d,id});push('items',id,r=>r.set(d));return id}
